@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BNG Hub - Plataforma de Prescrição Médica</title>
+  <meta name="description" content="Plataforma segura e integrada de emissão, assinatura e dispensação de documentos médicos eletrônicos da BNG Hub.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* VARIABLES & DESIGN SYSTEM (design-system.md) */
+    :root {
+      /* Colors based on BNG Hub identity */
+      --azul-institucional: #0052FF;
+      --azul-medio: #0D4EA6;
+      --azul-claro: #4DA3FF;
+      --azul-muito-claro: #F0F5FF;
+      
+      --cinza-escuro: #2E3A4B;
+      --cinza-medio: #667085;
+      --cinza-claro: #D9E2EC;
+      --cinza-suave: #EEF2F7;
+      --branco: #FFFFFF;
+      
+      --verde-saude: #2BB673;
+      --verde-claro: #DFF7EC;
+      --vermelho-erro: #D93838;
+      --vermelho-claro: #FCE8E8;
+      
+      --azul-tecnologia: #00A3E0;
+      --azul-suave: #DDF5FF;
+      
+      /* Typography Scale */
+      --h1-size: 48px;
+      --h2-size: 36px;
+      --h3-size: 28px;
+      --h4-size: 22px;
+      --body-primary-size: 18px;
+      --body-secondary-size: 16px;
+      --label-size: 14px;
+      
+      /* Radii */
+      --radius-inputs: 10px;
+      --radius-botones: 12px;
+      --radius-badges: 999px;
+      --radius-cards: 20px;
+      --radius-containers: 24px;
+      --radius-modais: 24px;
+      
+      /* Shadows */
+      --sombra-leve: 0px 4px 12px rgba(0, 82, 255, 0.03);
+      --sombra-media: 0px 12px 32px rgba(0, 82, 255, 0.06);
+      
+      /* Transitions */
+      --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* BASE RESET & ACCESSIBILITY */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", sans-serif;
+      color: var(--cinza-escuro);
+      background-color: #F8FAFC;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-color: #F8FAFC;
+      background-image: 
+        radial-gradient(rgba(0, 82, 255, 0.03) 1px, transparent 0),
+        radial-gradient(circle at 100% 0%, rgba(13, 78, 166, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(0, 82, 255, 0.04) 0%, transparent 40%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+    }
+
+    /* FOCUS STATES FOR WCAG AA */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--azul-medio);
+      outline-offset: 2px;
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4 {
+      color: var(--cinza-escuro);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    h1 { font-size: var(--h1-size); }
+    h2 { font-size: var(--h2-size); }
+    h3 { font-size: var(--h3-size); font-weight: 600; }
+    h4 { font-size: var(--h4-size); font-weight: 600; }
+
+    p {
+      font-size: var(--body-secondary-size);
+      line-height: 1.6;
+      color: var(--cinza-medio);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-botones);
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-decoration: none;
+      min-height: 48px; /* minimum accessibility target */
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--azul-institucional);
+      color: var(--branco);
+    }
+
+    .btn-primary:hover {
+      background: #0A3D83;
+    }
+
+    .btn-primary:disabled {
+      background: var(--cinza-claro);
+      color: var(--cinza-medio);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--azul-institucional);
+      color: var(--azul-institucional);
+    }
+
+    .btn-secondary:hover {
+      background: var(--azul-muito-claro);
+    }
+
+    .btn-danger {
+      background: var(--vermelho-claro);
+      color: var(--vermelho-erro);
+    }
+
+    .btn-danger:hover {
+      background: #fbcbcb;
+    }
+
+    /* FORMS & INPUTS */
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-row-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--cinza-escuro);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-inputs);
+      padding: 12px 16px;
+      font-size: 16px;
+      color: var(--cinza-escuro);
+      font-family: inherit;
+      transition: var(--transition-fast);
+      min-height: 46px;
+    }
+
+    .form-control:focus {
+      border-color: var(--azul-institucional);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(13, 78, 166, 0.1);
+    }
+
+    .form-control.error {
+      border-color: var(--vermelho-erro);
+      background-color: var(--vermelho-claro);
+    }
+
+    /* AUTOCOMPLETE WRAPPER */
+    .autocomplete-wrapper {
+      position: relative;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-inputs);
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 100;
+      box-shadow: var(--sombra-media);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .autocomplete-item {
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cinza-suave);
+      font-size: 15px;
+      transition: var(--transition-fast);
+    }
+
+    .autocomplete-item:hover {
+      background-color: var(--azul-muito-claro);
+    }
+
+    .autocomplete-add-new {
+      color: var(--azul-institucional);
+      font-weight: 600;
+      background: var(--branco);
+      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .autocomplete-add-new:hover {
+      background-color: var(--azul-muito-claro);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-badges);
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-positive {
+      background: var(--verde-claro);
+      color: var(--verde-saude);
+    }
+
+    .badge-informative {
+      background: var(--azul-muito-claro);
+      color: var(--azul-institucional);
+    }
+
+    .badge-warning {
+      background: #FFF3CD;
+      color: #856404;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-suave);
+      border-radius: var(--radius-cards);
+      padding: 24px;
+      box-shadow: var(--sombra-leve);
+      transition: var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-media);
+    }
+
+    /* SIMULATION CONTROL BAR */
+    #simulation-bar {
+      background: var(--cinza-escuro);
+      color: var(--branco);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      font-size: 13px;
+    }
+
+    .sim-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--branco);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+
+    .sim-btn:hover, .sim-btn.active {
+      background: var(--azul-medio);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--branco);
+      border-bottom: 1px solid var(--cinza-suave);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--azul-institucional);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo i {
+      color: var(--azul-institucional);
+    }
+
+    .user-profile-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--azul-muito-claro);
+      color: var(--azul-institucional);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* LAYOUT CONTAINERS */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 120px 16px; /* Space for footer/logs */
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding: 32px 24px 140px 24px;
+      }
+    }
+
+    /* VIEW MANAGEMENT */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LOGIN SCREEN (TELA 1) */
+    .login-container {
+      max-width: 450px;
+      margin: 60px auto;
+    }
+
+    .captcha-mock {
+      background: #F8FAFC;
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-inputs);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .captcha-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--cinza-medio);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--branco);
+      transition: var(--transition-fast);
+    }
+
+    .captcha-mock:hover .captcha-checkbox {
+      border-color: var(--azul-institucional);
+    }
+
+    .captcha-checkbox.checked {
+      background: var(--azul-institucional);
+      border-color: var(--azul-institucional);
+      color: var(--branco);
+    }
+
+    /* DOCTOR REGISTRATION STEPPER (TELA 2) */
+    .stepper-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .stepper-header::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--cinza-claro);
+      z-index: 1;
+    }
+
+    .step-node {
+      position: relative;
+      z-index: 2;
+      background: var(--branco);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--branco);
+      border: 2px solid var(--cinza-claro);
+      color: var(--cinza-medio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: var(--transition-fast);
+    }
+
+    .step-node.active .step-circle {
+      border-color: var(--azul-institucional);
+      background: var(--azul-institucional);
+      color: var(--branco);
+    }
+
+    .step-node.completed .step-circle {
+      border-color: var(--verde-saude);
+      background: var(--verde-saude);
+      color: var(--branco);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cinza-medio);
+      text-align: center;
+    }
+
+    .step-node.active .step-label {
+      color: var(--azul-institucional);
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    /* DOCTOR DASHBOARD */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .dashboard-stats {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-suave);
+      border-radius: var(--radius-cards);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--azul-muito-claro);
+      color: var(--azul-institucional);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon.green {
+      background: var(--verde-claro);
+      color: var(--verde-saude);
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    /* PRESCRIPTION TABLE */
+    .table-container {
+      background: var(--branco);
+      border: 1px solid var(--cinza-suave);
+      border-radius: var(--radius-cards);
+      overflow-x: auto;
+      box-shadow: var(--sombra-leve);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--cinza-suave);
+      font-size: 15px;
+    }
+
+    th {
+      background-color: #FAFCFF;
+      font-weight: 600;
+      color: var(--cinza-escuro);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* WIZARD: PRESCRIPTION CREATION */
+    .wizard-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .category-card {
+      background: var(--branco);
+      border: 2px solid var(--cinza-suave);
+      border-radius: var(--radius-cards);
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition-fast);
+    }
+
+    .category-card.selected {
+      border-color: var(--azul-institucional);
+      background-color: var(--azul-muito-claro);
+    }
+
+    .category-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--cinza-suave);
+      color: var(--cinza-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-card.selected .category-icon {
+      background: var(--azul-institucional);
+      color: var(--branco);
+    }
+
+    /* MEDICATION CHIPS & POSOLOGY */
+    .medications-selected {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .posology-card {
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-cards);
+      background: var(--branco);
+      overflow: hidden;
+    }
+
+    .posology-card-header {
+      background: #FAFCFF;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cinza-suave);
+    }
+
+    .posology-card-body {
+      padding: 20px;
+    }
+
+    /* WIZARD ACTIONS BAR */
+    .wizard-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 32px;
+      border-top: 1px solid var(--cinza-claro);
+      padding-top: 24px;
+      gap: 16px;
+    }
+
+    /* CUSTOM DIALOG / MODAL */
+    .dialog-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-content {
+      background: var(--branco);
+      border-radius: var(--radius-modais);
+      width: 100%;
+      max-width: 650px;
+      padding: 32px;
+      box-shadow: var(--sombra-media);
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalSlideUp 0.3s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .dialog-close {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--cinza-medio);
+      font-size: 24px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+      border-top: 1px solid var(--cinza-suave);
+      padding-top: 16px;
+    }
+
+    /* COMPARTILHAMENTO E DOCUMENT PREVIEW */
+    .document-preview-box {
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-cards);
+      background: var(--branco);
+      padding: 40px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: var(--sombra-leve);
+    }
+
+    .prescription-seal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      border: 2px solid var(--verde-saude);
+      color: var(--verde-saude);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transform: rotate(5deg);
+    }
+
+    .share-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .share-btn {
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius-botones);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--cinza-escuro);
+      transition: var(--transition-fast);
+    }
+
+    .share-btn:hover {
+      background: var(--azul-muito-claro);
+      border-color: var(--azul-institucional);
+      color: var(--azul-institucional);
+    }
+
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px;
+      background: var(--cinza-suave);
+      border-radius: var(--radius-cards);
+      margin-top: 24px;
+    }
+
+    .qr-box {
+      width: 150px;
+      height: 150px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box div {
+      width: 134px;
+      height: 134px;
+      background: repeating-conic-gradient(from 0deg, #000 0deg 90deg, #fff 90deg 180deg) 0 0/10px 10px;
+      opacity: 0.8;
+    }
+
+    /* AUDIT LOG BOTTOM SHEET */
+    #audit-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: var(--branco);
+      border-top: 2px solid var(--cinza-claro);
+      z-index: 150;
+      transition: height 0.3s ease;
+      box-shadow: 0px -4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #audit-panel.expanded {
+      height: 350px;
+    }
+
+    .audit-header {
+      background: #FAFCFF;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid var(--cinza-suave);
+    }
+
+    .audit-body {
+      flex: 1;
+      padding: 16px 24px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 13px;
+      background: #1E293B;
+      color: #F8FAFC;
+    }
+
+    .audit-log-line {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .audit-time { color: var(--azul-claro); }
+    .audit-tag { color: var(--verde-saude); font-weight: bold; }
+    .audit-msg { color: #E2E8F0; }
+
+    /* FOOTER */
+    footer {
+      background: var(--branco);
+      border-top: 1px solid var(--cinza-suave);
+      padding: 24px 16px;
+      text-align: center;
+      margin-top: auto;
+      font-size: var(--label-size);
+      color: var(--cinza-medio);
+    }
+  </style>
+<body>
+
+  <!-- BACKGROUND DECORATIONS (DESIGN CONCEPTION) -->
+  <div class="bg-decorations" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden;">
+    <!-- Top Right Wave with Medical Elements -->
+    <svg style="position: absolute; top: -50px; right: -50px; width: 450px; height: 450px; opacity: 0.85;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 C 80 20, 150 90, 200 200 L 200 0 Z" fill="url(#grad-tr)"/>
+      <defs>
+        <linearGradient id="grad-tr" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0052FF"/>
+          <stop offset="100%" stop-color="#0D4EA6"/>
+        </linearGradient>
+      </defs>
+      <!-- Hexagons -->
+      <polygon points="170,120 185,110 185,90 170,80 155,90 155,110" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <polygon points="145,150 160,140 160,120 145,110 130,120 130,140" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Bottom Left Wave with ECG Line -->
+    <svg style="position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; opacity: 0.85;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 200 C 50 120, 120 50, 200 0 L 0 0 Z" transform="rotate(90 100 100)" fill="url(#grad-bl)"/>
+      <defs>
+        <linearGradient id="grad-bl" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0D4EA6"/>
+          <stop offset="100%" stop-color="#0052FF"/>
+        </linearGradient>
+      </defs>
+      <!-- Heartbeat / ECG line -->
+      <path d="M20 130 L 50 130 L 58 115 L 66 150 L 74 95 L 82 140 L 90 130 L 120 130" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Watermark Logo on bottom right -->
+    <div style="position: absolute; bottom: 80px; right: 40px; opacity: 0.03; width: 300px;">
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+        <!-- b -->
+        <path d="M40 30 V110 A20 20 0 0 0 80 110 V90 A20 20 0 0 0 40 90" stroke="#0052FF" stroke-width="18" fill="none"/>
+        <!-- n -->
+        <path d="M95 120 V80 A20 20 0 0 1 135 80 V120" stroke="#0052FF" stroke-width="18" fill="none"/>
+        <!-- g -->
+        <path d="M150 80 A20 20 0 0 1 190 80 V110 A20 20 0 0 1 150 110 H140 A20 20 0 0 1 120 90 M190 90 V120 A20 20 0 0 1 170 140 H145" stroke="#0052FF" stroke-width="18" fill="none"/>
+        <!-- HUB -->
+        <text x="40" y="185" font-family="'Inter', sans-serif" font-weight="900" font-size="36" fill="#0052FF" letter-spacing="6">HUB</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SIMULATION ACTOR SELECTOR BAR -->
+  <div id="simulation-bar" role="region" aria-label="Painel de Simulação do Protótipo">
+    <div class="sim-selector">
+      <strong>Simular Papel:</strong>
+      <button class="sim-btn active" id="sim-btn-medico" onclick="switchActor('medico')">Médico</button>
+      <button class="sim-btn" id="sim-btn-farmacia" onclick="switchActor('farmaceutico')">Farmacêutico</button>
+    </div>
+    <div>
+      <span style="opacity: 0.8; margin-right: 12px;">Modo Protótipo Interativo</span>
+      <button class="sim-btn" onclick="resetPrototypeData()" style="background:#D93838; font-weight:600;">Resetar Dados</button>
+    </div>
+  </div>
+
+  <!-- PLATFORM HEADER -->
+  <header>
+    <a href="#" class="logo" onclick="goHome()" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" style="height: 38px; width: auto; display: inline-block;">
+        <!-- b -->
+        <path d="M40 30 V110 A20 20 0 0 0 80 110 V90 A20 20 0 0 0 40 90" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- n -->
+        <path d="M95 120 V80 A20 20 0 0 1 135 80 V120" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- g -->
+        <path d="M150 80 A20 20 0 0 1 190 80 V110 A20 20 0 0 1 150 110 H140 A20 20 0 0 1 120 90 M190 90 V120 A20 20 0 0 1 170 140 H145" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- HUB -->
+        <text x="40" y="185" font-family="'Inter', sans-serif" font-weight="900" font-size="36" fill="#0052FF" letter-spacing="6">HUB</text>
+      </svg>
+      <span style="font-weight: 700; font-size: 16px; color: var(--cinza-escuro); text-transform: uppercase; letter-spacing: 0.5px; border-left: 2px solid var(--cinza-claro); padding-left: 10px; margin-left: 4px;">Prescription</span>
+    </a>
+    
+    <div class="user-profile-menu" id="header-user-menu">
+      <!-- Dynamic Profile Menu populated by JS -->
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main>
+
+    <!-- SECTION: LOGIN / ACESSO (TELA 1) -->
+    <section id="view-login" class="view-section active">
+      <div class="login-container card">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+            <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" style="height: 52px; width: auto;">
+              <!-- b -->
+              <path d="M40 30 V110 A20 20 0 0 0 80 110 V90 A20 20 0 0 0 40 90" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- n -->
+              <path d="M95 120 V80 A20 20 0 0 1 135 80 V120" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- g -->
+              <path d="M150 80 A20 20 0 0 1 190 80 V110 A20 20 0 0 1 150 110 H140 A20 20 0 0 1 120 90 M190 90 V120 A20 20 0 0 1 170 140 H145" stroke="#0052FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- HUB -->
+              <text x="40" y="185" font-family="'Inter', sans-serif" font-weight="900" font-size="36" fill="#0052FF" letter-spacing="6">HUB</text>
+            </svg>
+          </div>
+          <h2 style="font-size: var(--h4-size); margin-bottom: 8px;">Acesse sua conta</h2>
+          <p style="font-size: 14px;">Digite suas credenciais de médico cadastrado.</p>
+        </div>
+        
+        <form id="login-form" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label for="login-email"><i data-lucide="mail" style="width:16px;"></i> E-mail</label>
+            <input type="email" id="login-email" class="form-control" required placeholder="medico@bnghub.com.br" oninput="validateLoginForm()">
+          </div>
+          
+          <div class="form-group">
+            <label for="login-password"><i data-lucide="lock" style="width:16px;"></i> Senha</label>
+            <input type="password" id="login-password" class="form-control" required placeholder="••••••••" oninput="validateLoginForm()">
+          </div>
+
+          <!-- Validação Não Sou Robô (RN-02) -->
+          <div class="form-group">
+            <div class="captcha-mock" onclick="toggleCaptcha()">
+              <div class="captcha-checkbox" id="login-captcha-checkbox" role="checkbox" aria-checked="false" tabindex="0">
+                <i data-lucide="check" style="display:none; width:16px; height:16px;"></i>
+              </div>
+              <span style="font-size:14px; font-weight:500;">Não sou um robô</span>
+              <span style="margin-left:auto; opacity:0.3;"><i data-lucide="shield-check"></i></span>
+            </div>
+          </div>
+
+          <div id="login-error-msg" style="color:var(--vermelho-erro); font-size:14px; font-weight:600; margin-bottom:16px; display:none;">
+            E-mail ou senha inválidos.
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%; margin-bottom: 16px;" disabled>
+            Entrar
+          </button>
+          
+          <div style="text-align: center; display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+            <a href="#" onclick="showRecoverPassword()" style="font-size:14px; color:var(--azul-institucional); font-weight:600; text-decoration:none;">Esqueci minha senha</a>
+            <a href="#" onclick="switchView('register')" style="font-size:14px; color:var(--cinza-medio); font-weight:500; text-decoration:none;">Ainda não tem conta? <strong style="color:var(--azul-institucional);">Criar cadastro</strong></a>
+          </div>
+        </form>
+
+        <!-- PASSWORD RECOVERY BOX -->
+        <div id="password-recovery-box" style="display: none; border-top: 1px solid var(--cinza-suave); margin-top: 24px; padding-top: 24px;">
+          <h4 style="font-size:16px; margin-bottom:8px;">Recuperação de Senha</h4>
+          <p style="font-size:14px; margin-bottom:16px;" id="recovery-instructions-text">Informe seu e-mail para receber as instruções de recuperação.</p>
+          <div class="form-group">
+            <input type="email" id="recovery-email" class="form-control" placeholder="Seu e-mail cadastrado">
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-secondary" onclick="hideRecoverPassword()" style="flex:1;">Cancelar</button>
+            <button class="btn btn-primary" onclick="handleSendPasswordRecovery()" style="flex:2;">Enviar nova senha</button>
+          </div>
+          <div id="recovery-success-msg" style="color:var(--verde-saude); font-size:14px; font-weight:600; margin-top:12px; display:none;">
+            Enviamos as instruções de recuperação para o e-mail informado.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CADASTRO DO MÉDICO (TELA 2) -->
+    <section id="view-register" class="view-section">
+      <div class="wizard-container card">
+        <h2 style="font-size: var(--h3-size); margin-bottom: 24px; text-align: center;">Cadastro de Médico</h2>
+        
+        <!-- STEPPER HEADER -->
+        <div class="stepper-header" role="tablist">
+          <div class="step-node active" id="reg-step-1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Dados Pessoais</div>
+          </div>
+          <div class="step-node" id="reg-step-2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Endereço</div>
+          </div>
+          <div class="step-node" id="reg-step-3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Certificado</div>
+          </div>
+          <div class="step-node" id="reg-step-4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Conclusão</div>
+          </div>
+        </div>
+
+        <!-- FORM REGISTRATION STEPS -->
+        <div id="reg-panel-1" class="step-panel active">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 16px;">1. Dados do Médico</h3>
+          <div class="form-group">
+            <label for="reg-name">Nome Completo *</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Dr(a). Nome Sobrenome">
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="reg-cpf">CPF *</label>
+              <input type="text" id="reg-cpf" class="form-control" placeholder="000.000.000-00" oninput="maskCPF(this)">
+            </div>
+            <div class="form-group">
+              <label for="reg-crm">CRM *</label>
+              <input type="text" id="reg-crm" class="form-control" placeholder="000000/SP">
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="reg-email">E-mail *</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="medico@email.com">
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Telefone *</label>
+              <input type="text" id="reg-phone" class="form-control" placeholder="(00) 00000-0000" oninput="maskPhone(this)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Senha de Acesso *</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Crie uma senha de acesso">
+          </div>
+          <div class="wizard-actions">
+            <div></div>
+            <button class="btn btn-primary" onclick="nextRegStep(1)">Continuar</button>
+          </div>
+        </div>
+
+        <div id="reg-panel-2" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 16px;">2. Endereço do Médico</h3>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="reg-cep">CEP *</label>
+              <input type="text" id="reg-cep" class="form-control" placeholder="00000-000" oninput="maskCEP(this)">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="reg-street">Logradouro *</label>
+              <input type="text" id="reg-street" class="form-control" placeholder="Av, Rua, Travessa...">
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="reg-number">Número *</label>
+              <input type="text" id="reg-number" class="form-control" placeholder="123">
+            </div>
+            <div class="form-group">
+              <label for="reg-neighborhood">Bairro *</label>
+              <input type="text" id="reg-neighborhood" class="form-control" placeholder="Centro">
+            </div>
+            <div class="form-group">
+              <label for="reg-complement">Complemento</label>
+              <input type="text" id="reg-complement" class="form-control" placeholder="Apto 42, Bloco B">
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="reg-state">Estado *</label>
+              <select id="reg-state" class="form-control" onchange="updateRegCities()">
+                <option value="">Selecione...</option>
+                <option value="SP">São Paulo</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="MG">Minas Gerais</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-city">Cidade *</label>
+              <select id="reg-city" class="form-control">
+                <option value="">Selecione o Estado primeiro</option>
+              </select>
+            </div>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn btn-secondary" onclick="prevRegStep(2)">Voltar</button>
+            <button class="btn btn-primary" onclick="nextRegStep(2)">Continuar</button>
+          </div>
+        </div>
+
+        <div id="reg-panel-3" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">3. Configure seu certificado eletrônico</h3>
+          <p style="margin-bottom: 24px;">Seu certificado será utilizado para assinar documentos médicos eletrônicos com validade jurídica.</p>
+          
+          <div class="form-group">
+            <label>Tipo de Certificado</label>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+              <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+                <input type="radio" name="reg-cert-type" value="A3 Token Físico" checked style="width:20px; height:20px;">
+                <div>
+                  <strong>A3 Token Físico</strong>
+                  <div style="font-size:13px; color:var(--cinza-medio);">Requer token físico USB conectado à máquina durante a assinatura.</div>
+                </div>
+              </label>
+              <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+                <input type="radio" name="reg-cert-type" value="A3 Nuvem" style="width:20px; height:20px;">
+                <div>
+                  <strong>A3 Nuvem (Assinatura Remota)</strong>
+                  <div style="font-size:13px; color:var(--cinza-medio);">Assinatura em nuvem utilizando PIN/OTP via celular.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="background:var(--azul-muito-claro); padding:16px; border-radius:12px; margin:24px 0; display:flex; align-items:center; gap:12px;">
+            <i data-lucide="info" style="color:var(--azul-institucional);"></i>
+            <span style="font-size:14px; color:var(--cinza-escuro);">Status do certificado: <strong id="reg-cert-status-lbl">Não configurado</strong></span>
+          </div>
+
+          <div class="wizard-actions">
+            <button class="btn btn-secondary" onclick="prevRegStep(3)">Voltar</button>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-secondary" onclick="saveRegCert(false)">Continuar sem configurar</button>
+              <button class="btn btn-primary" onclick="saveRegCert(true)">Configurar Certificado</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="reg-panel-4" class="step-panel" style="text-align: center;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--verde-claro); color: var(--verde-saude); display: flex; align-items: center; justify-content: center; margin: 32px auto;">
+            <i data-lucide="check-circle" style="width:40px; height:40px;"></i>
+          </div>
+          <h3 style="font-size: var(--h3-size); margin-bottom: 12px;">Cadastro concluído com sucesso</h3>
+          <p style="margin-bottom: 32px;">Seu cadastro na plataforma BNG Hub Prescription está pronto. Você já pode emitir e gerenciar documentos médicos de forma rápida e segura.</p>
+          <button class="btn btn-primary" onclick="goToDashboardFromRegister()" style="width:100%; max-width:300px; margin:0 auto;">Acessar Plataforma</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: DOCTOR DASHBOARD -->
+    <section id="view-dashboard" class="view-section">
+      <div class="dashboard-header">
+        <div>
+          <h2 style="font-size: var(--h3-size);">Painel Médico</h2>
+          <p id="dashboard-welcome-msg">Bem-vindo, Dr(a). Dr. Roberto.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startNewPrescription()"><i data-lucide="plus"></i> Emitir Novo Documento</button>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon"><i data-lucide="file-text"></i></div>
+          <div>
+            <div class="stat-number" id="stats-total-presc">0</div>
+            <p style="font-size:13px;">Prescrições Emitidas</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+          <div>
+            <div class="stat-number" id="stats-signed-presc">0</div>
+            <p style="font-size:13px;">Assinadas Eletronicamente</p>
+          </div>
+        </div>
+        <div class="stat-card" style="position:relative;">
+          <div class="stat-icon" id="dashboard-cert-icon-bg" style="background:var(--azul-muito-claro); color:var(--azul-institucional);"><i data-lucide="shield"></i></div>
+          <div>
+            <div class="stat-number" style="font-size:15px; font-weight:700;" id="dashboard-cert-type-lbl">A3 Nuvem</div>
+            <p style="font-size:13px;" id="dashboard-cert-status-lbl">Configurado</p>
+          </div>
+          <button onclick="openConfigCertModal()" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--azul-institucional); font-weight:600; cursor:pointer;">Alterar</button>
+        </div>
+      </div>
+
+      <!-- Prescription List Table -->
+      <h3 style="font-size: var(--h4-size); margin-bottom: 16px;">Documentos Recentes</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Categoria</th>
+              <th>Paciente</th>
+              <th>Data de Emissão</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="prescription-table-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: NEW PRESCRIPTION WIZARD (STEPS 1 TO 7) -->
+    <section id="view-prescription-wizard" class="view-section">
+      <div class="wizard-container">
+        
+        <!-- Wizard Heading -->
+        <div style="margin-bottom: 24px; border-bottom: 1px solid var(--cinza-suave); padding-bottom: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="font-size: var(--h3-size);" id="wizard-title">Nova Prescrição</h2>
+            <span style="font-weight:600; color:var(--azul-institucional);" id="wizard-step-indicator">Etapa 1 de 7</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: SELECT CATEGORY -->
+        <div id="wiz-step-1" class="step-panel active">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Novo Documento Médico</h3>
+          <p style="margin-bottom: 24px;">Selecione o tipo de documento que deseja emitir.</p>
+          
+          <div class="category-grid">
+            <div class="category-card selected" onclick="selectPrescCategory('Atestado Médico', this)">
+              <div class="category-icon"><i data-lucide="file-text"></i></div>
+              <h4 style="font-size: 18px;">Atestado Médico</h4>
+              <p style="font-size: 13px;">Emissão de atestados de aptidão física, afastamento por doença ou licença.</p>
+            </div>
+            <div class="category-card" onclick="selectPrescCategory('Receituário', this)">
+              <div class="category-icon"><i data-lucide="pill"></i></div>
+              <h4 style="font-size: 18px;">Receituário</h4>
+              <p style="font-size: 13px;">Prescrição de medicamentos de controle comum ou especial com via de dosagem.</p>
+            </div>
+            <div class="category-card" onclick="selectPrescCategory('Solicitação de Exame', this)">
+              <div class="category-icon"><i data-lucide="clipboard-list"></i></div>
+              <h4 style="font-size: 18px;">Solicitação de Exame</h4>
+              <p style="font-size: 13px;">Pedidos de exames laboratoriais, radiográficos ou procedimentos de apoio.</p>
+            </div>
+            <div class="category-card" onclick="selectPrescCategory('Laudo Médico', this)">
+              <div class="category-icon"><i data-lucide="activity"></i></div>
+              <h4 style="font-size: 18px;">Laudo Médico</h4>
+              <p style="font-size: 13px;">Avaliação técnica detalhada sobre o estado de saúde do paciente.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: SELECT PATIENT -->
+        <div id="wiz-step-2" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Paciente</h3>
+          <p style="margin-bottom: 24px;">Selecione o paciente no campo abaixo. Digite pelo menos 3 caracteres.</p>
+          
+          <div class="form-group">
+            <label for="patient-search-input">Buscar Paciente *</label>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="patient-search-input" class="form-control" placeholder="Digite nome ou CPF" oninput="handlePatientSearch(this)">
+              <div class="autocomplete-list" id="patient-search-results"></div>
+            </div>
+          </div>
+
+          <div id="selected-patient-box" style="display:none; background:var(--azul-muito-claro); padding:16px; border-radius:12px; border:1px solid var(--azul-claro); margin-top:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong id="sel-patient-name" style="font-size:16px;">Ana Silva</strong>
+                <div style="font-size:13px; color:var(--cinza-medio); margin-top:4px;">
+                  CPF: <span id="sel-patient-cpf">123.456.789-10</span> | Data de Nasc.: <span id="sel-patient-birth">10/05/1990</span>
+                </div>
+              </div>
+              <button class="btn btn-danger" onclick="clearSelectedPatient()" style="padding: 6px 12px; min-height:36px; font-size:13px;">Remover</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: MEDICATIONS -->
+        <div id="wiz-step-3" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Medicamentos</h3>
+          <p style="margin-bottom: 24px;">Adicione um ou mais medicamentos para o receituário. Cada um gerará sua própria posologia.</p>
+          
+          <div class="form-group">
+            <label for="medication-search-input">Pesquisar Medicamento</label>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="medication-search-input" class="form-control" placeholder="Pesquisar medicamento..." oninput="handleMedicationSearch(this)">
+              <div class="autocomplete-list" id="medication-search-results"></div>
+            </div>
+          </div>
+
+          <!-- Medications List -->
+          <div class="medications-selected" id="medications-selected-list">
+            <!-- Dynamic Posology Cards generated by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 4: HEALTHCARE FACILITY -->
+        <div id="wiz-step-4" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Local de Atendimento</h3>
+          <p style="margin-bottom: 24px;">Selecione o estabelecimento de saúde onde o atendimento está sendo realizado.</p>
+          
+          <div class="form-group">
+            <label for="facility-search-input">Pesquisar clínica, hospital ou unidade *</label>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="facility-search-input" class="form-control" placeholder="Digite o nome do local" oninput="handleFacilitySearch(this)">
+              <div class="autocomplete-list" id="facility-search-results"></div>
+            </div>
+          </div>
+
+          <div id="selected-facility-box" style="display:none; background:var(--azul-muito-claro); padding:16px; border-radius:12px; border:1px solid var(--azul-claro); margin-top:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong id="sel-facility-name" style="font-size:16px;">Hospital Central BNG</strong>
+                <div style="font-size:13px; color:var(--cinza-medio); margin-top:4px;">
+                  Contato: <span id="sel-facility-contact">contato@hospitalbng.com.br</span> | <span id="sel-facility-phone">(11) 98765-4321</span>
+                </div>
+              </div>
+              <button class="btn btn-danger" onclick="clearSelectedFacility()" style="padding: 6px 12px; min-height:36px; font-size:13px;">Remover</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: PRESCRIPTION REVIEW -->
+        <div id="wiz-step-5" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Resumo da Prescrição</h3>
+          <p style="margin-bottom: 24px;">Verifique os dados abaixo antes de salvar o documento.</p>
+          
+          <div class="card" style="display:flex; flex-direction:column; gap:20px;">
+            <div>
+              <span class="badge badge-informative" id="review-category">RECEITUÁRIO</span>
+            </div>
+            
+            <div style="border-bottom:1px solid var(--cinza-suave); padding-bottom:16px;">
+              <h4 style="font-size:16px; margin-bottom:8px;"><i data-lucide="user" style="width:16px; display:inline-block; vertical-align:middle; margin-right:6px;"></i> Paciente</h4>
+              <p id="review-patient-desc" style="color:var(--cinza-escuro); font-weight:600;"></p>
+              <p id="review-patient-sub" style="font-size:13px;"></p>
+            </div>
+
+            <div style="border-bottom:1px solid var(--cinza-suave); padding-bottom:16px;" id="review-medications-section">
+              <h4 style="font-size:16px; margin-bottom:8px;"><i data-lucide="pill" style="width:16px; display:inline-block; vertical-align:middle; margin-right:6px;"></i> Medicamentos e Posologia</h4>
+              <div id="review-medications-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
+
+            <div style="padding-bottom:8px;">
+              <h4 style="font-size:16px; margin-bottom:8px;"><i data-lucide="map-pin" style="width:16px; display:inline-block; vertical-align:middle; margin-right:6px;"></i> Local de Atendimento</h4>
+              <p id="review-facility-desc" style="color:var(--cinza-escuro); font-weight:600;"></p>
+              <p id="review-facility-sub" style="font-size:13px;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: DIGITAL SIGNATURE -->
+        <div id="wiz-step-6" class="step-panel">
+          <h3 style="font-size: var(--h4-size); margin-bottom: 8px;">Assinar Documento</h3>
+          <p style="margin-bottom: 24px;">Selecione o tipo de certificado digital configurado para assinar.</p>
+          
+          <div style="background:var(--azul-muito-claro); padding:20px; border-radius:12px; border:1px solid var(--azul-claro); margin-bottom:24px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <i data-lucide="shield-check" style="color:var(--azul-institucional); width:32px; height:32px;"></i>
+              <div>
+                <strong style="color:var(--azul-institucional);">Certificado Atual: <span id="sign-cert-type-label">Nenhum</span></strong>
+                <div style="font-size:13px; color:var(--cinza-medio); margin-top:2px;">Status: <span id="sign-cert-status-label">Não Configurado</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" id="sign-selection-group">
+            <label>Confirmar Método de Assinatura</label>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+              <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+                <input type="radio" name="sign-cert-method" value="A3 Token Físico" checked style="width:20px; height:20px;">
+                <div>
+                  <strong>A3 Token Físico</strong>
+                  <div style="font-size:13px; color:var(--cinza-medio);">ICP-Brasil - Assinatura por token físico conectado.</div>
+                </div>
+              </label>
+              <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+                <input type="radio" name="sign-cert-method" value="A3 Nuvem" style="width:20px; height:20px;">
+                <div>
+                  <strong>A3 Nuvem</strong>
+                  <div style="font-size:13px; color:var(--cinza-medio);">ICP-Brasil - Assinatura via nuvem segura.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="sign-error-warning" class="badge badge-warning" style="display:none; padding:16px; border-radius:12px; width:100%; text-transform:none; font-size:14px; margin-bottom:24px; line-height:1.4;">
+            <i data-lucide="alert-triangle" style="width:20px; height:20px; display:inline-block; vertical-align:middle; margin-right:8px;"></i>
+            Atenção: O médico logado não configurou um certificado. A assinatura irá simular a configuração rápida do certificado no processo.
+          </div>
+        </div>
+
+        <!-- STEP 7: SHARING / COMPLETED -->
+        <div id="wiz-step-7" class="step-panel" style="text-align: center;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--verde-claro); color: var(--verde-saude); display: flex; align-items: center; justify-content: center; margin: 32px auto;">
+            <i data-lucide="check-circle" style="width:40px; height:40px;"></i>
+          </div>
+          <h3 style="font-size: var(--h3-size); margin-bottom: 8px;">Documento assinado com sucesso</h3>
+          <p style="margin-bottom: 32px;">O documento está assinado eletronicamente sob a ICP-Brasil e pronto para ser compartilhado com o paciente.</p>
+          
+          <!-- Document Digital Info -->
+          <div style="max-width:500px; margin:0 auto 32px auto; background:var(--branco); border:1px solid var(--cinza-suave); padding:24px; border-radius:12px; text-align:left;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <span style="color:var(--cinza-medio); font-weight:500;">Código da Prescrição:</span>
+              <strong id="share-prescription-code" style="color:var(--azul-institucional); font-family:monospace; font-size:16px;">BNG-984-ASD</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <span style="color:var(--cinza-medio); font-weight:500;">Assinatura ICP-Brasil:</span>
+              <span class="badge badge-positive">Válida</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--cinza-medio); font-weight:500;">Link Público:</span>
+              <a href="#" id="share-public-link" style="color:var(--azul-medio); font-weight:600; font-size:13px; text-decoration:none;" target="_blank">Clique para visualizar</a>
+            </div>
+          </div>
+
+          <div class="qr-container" style="max-width:300px; margin:0 auto 32px auto;">
+            <div class="qr-box">
+              <div></div>
+            </div>
+            <span style="font-size:13px; font-weight:600; color:var(--cinza-escuro);">QR Code para Farmácia</span>
+          </div>
+
+          <h4 style="font-size:16px; margin-bottom:16px;">Compartilhar</h4>
+          <div class="share-options-grid" style="max-width:500px; margin:0 auto;">
+            <button class="share-btn" onclick="simulateShare('WhatsApp')">
+              <i data-lucide="message-circle" style="color:#25D366; width:28px; height:28px;"></i>
+              <span>WhatsApp</span>
+            </button>
+            <button class="share-btn" onclick="simulateShare('E-mail')">
+              <i data-lucide="mail" style="color:var(--azul-institucional); width:28px; height:28px;"></i>
+              <span>E-mail</span>
+            </button>
+            <button class="share-btn" onclick="simulateShare('Copiar Link')">
+              <i data-lucide="copy" style="color:var(--cinza-medio); width:28px; height:28px;"></i>
+              <span>Copiar Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Footer -->
+        <div class="wizard-actions" id="wizard-navigation-footer">
+          <button class="btn btn-secondary" id="wizard-prev-btn" onclick="navigateWizard(-1)">Voltar</button>
+          <button class="btn btn-primary" id="wizard-next-btn" onclick="navigateWizard(1)">Avançar</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: PHARMACIST PORTAL (CONSULTA, VALIDAÇÃO, DISPENSAÇÃO, ASSINATURA) -->
+    <section id="view-pharmacist-portal" class="view-section">
+      <div style="max-width: 900px; margin: 0 auto;">
+        
+        <div style="margin-bottom: 32px;">
+          <h2 style="font-size: var(--h3-size); margin-bottom: 8px;">Portal do Farmacêutico</h2>
+          <p>Consulte prescrições e registre dispensações de medicamentos.</p>
+        </div>
+
+        <!-- Consulta (Telas 15 e 16) -->
+        <div class="card" id="pharmacy-search-card" style="margin-bottom: 32px;">
+          <h3 style="font-size:var(--h4-size); margin-bottom:16px;">Localizar Prescrição</h3>
+          <div class="form-group">
+            <label for="pharmacy-code-input">Código da Prescrição ou QR Code</label>
+            <div style="display:flex; gap:12px;">
+              <input type="text" id="pharmacy-code-input" class="form-control" placeholder="Ex: BNG-123-ABC" style="font-family:monospace; font-size:18px;">
+              <button class="btn btn-secondary" onclick="simulateQRScan()" title="Simular Leitor de QR Code"><i data-lucide="qr-code"></i> Ler QR</button>
+              <button class="btn btn-primary" onclick="handlePharmacySearch()">Consultar Prescrição</button>
+            </div>
+          </div>
+          <div id="pharmacy-search-error" style="color:var(--vermelho-erro); font-size:14px; font-weight:600; display:none; margin-top:8px;">
+            Prescrição não localizada. Por favor, verifique o código inserido.
+          </div>
+        </div>
+
+        <!-- Validação & Registro (Telas 16, 17, 18) -->
+        <div id="pharmacy-details-card" class="card" style="display:none; margin-bottom:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--cinza-suave); padding-bottom:16px; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="badge badge-informative" id="pharm-presc-category">RECEITUÁRIO</span>
+              <strong id="pharm-presc-code" style="font-family:monospace; font-size:16px; margin-left:12px;">BNG-XXX-XXX</strong>
+            </div>
+            <div id="pharm-validation-badge-container">
+              <!-- Validated / Rejected badges -->
+            </div>
+          </div>
+
+          <!-- Physician / Patient detail summary -->
+          <div class="form-row form-row-2" style="margin-bottom:24px;">
+            <div>
+              <h4 style="font-size:14px; color:var(--cinza-medio); margin-bottom:4px;">Médico Emitente</h4>
+              <p id="pharm-doctor-name" style="font-weight:600; color:var(--cinza-escuro);"></p>
+              <p id="pharm-doctor-crm" style="font-size:13px;"></p>
+            </div>
+            <div>
+              <h4 style="font-size:14px; color:var(--cinza-medio); margin-bottom:4px;">Paciente</h4>
+              <p id="pharm-patient-name" style="font-weight:600; color:var(--cinza-escuro);"></p>
+              <p id="pharm-patient-cpf" style="font-size:13px;"></p>
+            </div>
+          </div>
+
+          <!-- Medications List for Dispensation -->
+          <h4 style="font-size:16px; border-bottom:1px solid var(--cinza-suave); padding-bottom:8px; margin-bottom:16px;">Medicamentos Prescritos</h4>
+          <div id="pharm-medications-list" style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px;">
+            <!-- Dynamic Medication items with dosage details -->
+          </div>
+
+          <!-- Dispensation Form -->
+          <div id="pharm-dispense-form-section" style="background:#FAFCFF; padding:24px; border-radius:12px; border:1px solid var(--cinza-claro);">
+            <h4 style="font-size:16px; margin-bottom:16px;"><i data-lucide="check-square" style="width:18px; display:inline-block; vertical-align:middle; margin-right:6px;"></i> Registrar Dispensação</h4>
+            
+            <div class="form-group">
+              <label for="pharm-name-input">Nome do Farmacêutico *</label>
+              <input type="text" id="pharm-name-input" class="form-control" placeholder="Nome do Farmacêutico">
+            </div>
+
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="pharm-crf-input">CRF *</label>
+                <input type="text" id="pharm-crf-input" class="form-control" placeholder="12345/SP">
+              </div>
+              <div class="form-group">
+                <label for="pharm-certificate-select">Certificado do Farmacêutico *</label>
+                <select id="pharm-certificate-select" class="form-control">
+                  <option value="A3 Token">A3 Token Físico</option>
+                  <option value="A3 Nuvem">A3 Nuvem</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pharm-notes-input">Observações da Dispensação</label>
+              <textarea id="pharm-notes-input" class="form-control" rows="3" placeholder="Ex: Substituição autorizada pelo médico, orientações extras passadas ao paciente..."></textarea>
+            </div>
+
+            <div class="dialog-footer" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--cinza-claro);">
+              <button class="btn btn-secondary" onclick="cancelDispensation()">Cancelar</button>
+              <button class="btn btn-primary" onclick="handleRegisterDispensation()">Registrar & Assinar Dispensação</button>
+            </div>
+          </div>
+
+          <!-- Dispensation Success Notification -->
+          <div id="pharm-dispense-success-section" style="display:none; text-align:center; padding:24px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--verde-claro); color: var(--verde-saude); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+              <i data-lucide="check" style="width:32px; height:32px;"></i>
+            </div>
+            <h3 style="font-size:18px; margin-bottom:8px;">Dispensação Registrada e Assinada</h3>
+            <p style="margin-bottom:20px;">A receita foi dispensada pelo farmacêutico <strong id="pharm-dispensed-pharmacist">Ana Carolina</strong> sob a assinatura digital.</p>
+            <button class="btn btn-secondary" onclick="closePharmacyDetails()">Nova Consulta</button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DIALOG: NOVO PACIENTE -->
+  <div class="dialog-overlay" id="modal-patient">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 style="font-size:var(--h4-size);">Novo Paciente</h3>
+        <button class="dialog-close" onclick="closeModal('modal-patient')">&times;</button>
+      </div>
+      
+      <h4 style="font-size:15px; color:var(--azul-institucional); margin-bottom:12px;">Dados Pessoais</h4>
+      <div class="form-group">
+        <label for="modal-patient-name">Nome Completo *</label>
+        <input type="text" id="modal-patient-name" class="form-control">
+      </div>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="modal-patient-cpf">CPF *</label>
+          <input type="text" id="modal-patient-cpf" class="form-control" placeholder="000.000.000-00" oninput="maskCPF(this)">
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-birth">Data de Nascimento *</label>
+          <input type="date" id="modal-patient-birth" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-sex">Sexo *</label>
+          <select id="modal-patient-sex" class="form-control">
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+            <option value="O">Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label for="modal-patient-email">E-mail *</label>
+          <input type="email" id="modal-patient-email" class="form-control" placeholder="paciente@email.com">
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-phone">Telefone *</label>
+          <input type="text" id="modal-patient-phone" class="form-control" placeholder="(00) 00000-0000" oninput="maskPhone(this)">
+        </div>
+      </div>
+
+      <h4 style="font-size:15px; color:var(--azul-institucional); margin-top:20px; margin-bottom:12px;">Endereço</h4>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="modal-patient-cep">CEP *</label>
+          <input type="text" id="modal-patient-cep" class="form-control" placeholder="00000-000" oninput="maskCEP(this)">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="modal-patient-street">Logradouro *</label>
+          <input type="text" id="modal-patient-street" class="form-control">
+        </div>
+      </div>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="modal-patient-number">Número *</label>
+          <input type="text" id="modal-patient-number" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-neighborhood">Bairro *</label>
+          <input type="text" id="modal-patient-neighborhood" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-complement">Complemento</label>
+          <input type="text" id="modal-patient-complement" class="form-control">
+        </div>
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label for="modal-patient-state">Estado *</label>
+          <select id="modal-patient-state" class="form-control" onchange="updateModalCities('patient')">
+            <option value="">Selecione...</option>
+            <option value="SP">São Paulo</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="MG">Minas Gerais</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-patient-city">Cidade *</label>
+          <select id="modal-patient-city" class="form-control">
+            <option value="">Selecione o Estado primeiro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-patient')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveNewPatientModal()">Salvar Paciente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG: NOVO LOCAL DE ATENDIMENTO -->
+  <div class="dialog-overlay" id="modal-facility">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 style="font-size:var(--h4-size);">Novo Local de Atendimento</h3>
+        <button class="dialog-close" onclick="closeModal('modal-facility')">&times;</button>
+      </div>
+
+      <h4 style="font-size:15px; color:var(--azul-institucional); margin-bottom:12px;">Dados Gerais</h4>
+      <div class="form-group">
+        <label for="modal-facility-name">Nome do Local *</label>
+        <input type="text" id="modal-facility-name" class="form-control" placeholder="Hospital, Clínica, Unidade...">
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label for="modal-facility-email">E-mail de Contato *</label>
+          <input type="email" id="modal-facility-email" class="form-control" placeholder="contato@local.com.br">
+        </div>
+        <div class="form-group">
+          <label for="modal-facility-phone">Telefone de Contato *</label>
+          <input type="text" id="modal-facility-phone" class="form-control" placeholder="(00) 00000-0000" oninput="maskPhone(this)">
+        </div>
+      </div>
+
+      <h4 style="font-size:15px; color:var(--azul-institucional); margin-top:20px; margin-bottom:12px;">Endereço</h4>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="modal-facility-cep">CEP *</label>
+          <input type="text" id="modal-facility-cep" class="form-control" placeholder="00000-000" oninput="maskCEP(this)">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="modal-facility-street">Logradouro *</label>
+          <input type="text" id="modal-facility-street" class="form-control">
+        </div>
+      </div>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="modal-facility-number">Número *</label>
+          <input type="text" id="modal-facility-number" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="modal-facility-neighborhood">Bairro *</label>
+          <input type="text" id="modal-facility-neighborhood" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="modal-facility-complement">Complemento</label>
+          <input type="text" id="modal-facility-complement" class="form-control">
+        </div>
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label for="modal-facility-state">Estado *</label>
+          <select id="modal-facility-state" class="form-control" onchange="updateModalCities('facility')">
+            <option value="">Selecione...</option>
+            <option value="SP">São Paulo</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="MG">Minas Gerais</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-facility-city">Cidade *</label>
+          <select id="modal-facility-city" class="form-control">
+            <option value="">Selecione o Estado primeiro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-facility')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveNewFacilityModal()">Salvar Local</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG: CONFIGURAR CERTIFICADO ELETRÔNICO DO MÉDICO -->
+  <div class="dialog-overlay" id="modal-cert-config">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 style="font-size:var(--h4-size);">Configuração do Certificado Eletrônico</h3>
+        <button class="dialog-close" onclick="closeModal('modal-cert-config')">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label>Escolha o certificado ICP-Brasil</label>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+          <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+            <input type="radio" name="modal-cert-type" value="A3 Token Físico" checked style="width:20px; height:20px;">
+            <div>
+              <strong>A3 Token Físico</strong>
+              <div style="font-size:13px; color:var(--cinza-medio);">Token USB físico ligado localmente.</div>
+            </div>
+          </label>
+          <label style="border: 1px solid var(--cinza-claro); padding:16px; border-radius:12px; cursor:pointer; display:flex; gap:12px; font-weight:normal;">
+            <input type="radio" name="modal-cert-type" value="A3 Nuvem" style="width:20px; height:20px;">
+            <div>
+              <strong>A3 Nuvem</strong>
+              <div style="font-size:13px; color:var(--cinza-medio);">Certificado em nuvem, assinatura via autorização PIN/Celular.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-cert-config')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveDoctorCertificate()">Salvar Configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED AUDIT LOG BOTTOM SHEET -->
+  <div id="audit-panel">
+    <div class="audit-header" onclick="toggleAuditPanel()">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <i data-lucide="terminal" style="color:var(--azul-institucional);"></i>
+        <strong>Logs de Auditoria em Tempo Real (RN-13)</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="badge badge-informative" style="text-transform:none; font-family:monospace;" id="audit-count">0 logs</span>
+        <i data-lucide="chevron-up" id="audit-chevron-icon"></i>
+      </div>
+    </div>
+    <div class="audit-body" id="audit-log-container">
+      <!-- Logs will appear here dynamically -->
+    </div>
+  </div>
+
+  <!-- PLATFORM FOOTER -->
+  <footer>
+    <p>&copy; 2026 BNG Hub. Todos os direitos reservados. Governança Clínica, Compliance & Validade Jurídica garantidos sob regulação ICP-Brasil.</p>
+  </footer>
+
+  <!-- PLATFORM STATE MANAGEMENT AND JS LOGIC -->
+  <script>
+    // State databases loaded from/saved to LocalStorage
+    let database = {
+      patients: [
+        { id: "p1", fullName: "Ana Silva", cpf: "123.456.789-10", birthDate: "1990-05-10", sex: "F", email: "ana.silva@email.com", phone: "(11) 99999-8888", address: { cep: "01001-000", street: "Praça da Sé", number: "100", neighborhood: "Sé", complement: "", state: "SP", city: "São Paulo" } },
+        { id: "p2", fullName: "Carlos Oliveira", cpf: "987.654.321-00", birthDate: "1985-11-23", sex: "M", email: "carlos.oliver@email.com", phone: "(21) 98888-7777", address: { cep: "22020-001", street: "Avenida Atlântica", number: "500", neighborhood: "Copacabana", complement: "Apto 302", state: "RJ", city: "Rio de Janeiro" } },
+        { id: "p3", fullName: "Mariana Santos", cpf: "111.222.333-44", birthDate: "1998-02-15", sex: "F", email: "mari.santos@email.com", phone: "(31) 97777-6666", address: { cep: "30110-002", street: "Avenida do Contorno", number: "1200", neighborhood: "Savassi", complement: "", state: "MG", city: "Belo Horizonte" } }
+      ],
+      medications: [
+        { id: "m1", name: "Paracetamol 500mg" },
+        { id: "m2", name: "Amoxicilina 500mg" },
+        { id: "m3", name: "Ibuprofeno 400mg" },
+        { id: "m4", name: "Dipirona Monoidratada 500mg" },
+        { id: "m5", name: "Omeprazol 20mg" }
+      ],
+      facilities: [
+        { id: "f1", name: "Hospital Central BNG", email: "contato@hospitalbng.com.br", phone: "(11) 98765-4321", address: { cep: "01311-000", street: "Avenida Paulista", number: "1000", neighborhood: "Bela Vista", complement: "", state: "SP", city: "São Paulo" } },
+        { id: "f2", name: "Clínica Vida & Saúde", email: "agendamento@vidasaude.com.br", phone: "(21) 2555-1234", address: { cep: "22250-040", street: "Praia de Botafogo", number: "300", neighborhood: "Botafogo", complement: "Sala 5", state: "RJ", city: "Rio de Janeiro" } }
+      ],
+      physicians: [
+        { id: "d1", fullName: "Dr. Roberto", cpf: "222.333.444-55", crm: "123456/SP", email: "medico@bnghub.com.br", phone: "(11) 91234-5678", certificateType: "A3 Nuvem", certificateStatus: "Configurado", password: "123", address: { cep: "01234-567", street: "Rua Vergueiro", number: "50", neighborhood: "Liberdade", complement: "", state: "SP", city: "São Paulo" } }
+      ],
+      prescriptions: [],
+      auditLogs: []
+    };
+
+    // Load initial storage if available
+    if (localStorage.getItem("bng_hub_db")) {
+      database = JSON.parse(localStorage.getItem("bng_hub_db"));
+    }
+
+    // Save storage helper
+    function saveDatabase() {
+      localStorage.setItem("bng_hub_db", JSON.stringify(database));
+    }
+
+    // Cities dictionary for states SP, RJ, MG
+    const citiesByState = {
+      "SP": ["São Paulo", "Campinas", "Santos", "São Bernardo do Campo"],
+      "RJ": ["Rio de Janeiro", "Niterói", "Petrópolis", "Duque de Caxias"],
+      "MG": ["Belo Horizonte", "Uberlândia", "Ouro Preto", "Juiz de Fora"]
+    };
+
+    // CURRENT STATE
+    let currentActor = 'medico'; // 'medico' or 'farmaceutico'
+    let currentView = 'login';
+    let loggedInDoctor = null;
+    let activeCaptcha = false;
+    let auditPanelExpanded = false;
+
+    // Doctor Registration Wizard Progress
+    let regStep = 1;
+    let tempDoctorData = {
+      fullName: "", cpf: "", crm: "", email: "", phone: "",
+      address: { cep: "", street: "", number: "", neighborhood: "", complement: "", state: "", city: "" },
+      certificateType: "", certificateStatus: "Não configurado"
+    };
+
+    // Prescription Wizard Progress
+    let prescStep = 1;
+    let activePrescription = {
+      category: "Atestado Médico",
+      patientId: "",
+      medications: [], // list of { medicationId: '', name: '', dose: '', form: '', route: '', frequency: '', duration: '', notes: '' }
+      healthcareFacilityId: "",
+      status: "Pendente"
+    };
+
+    // AUDIT LOGGER
+    function logEvent(tag, message) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString() + "." + String(now.getMilliseconds()).padStart(3, '0');
+      const newLog = {
+        time: timeStr,
+        tag: tag,
+        message: message
+      };
+      database.auditLogs.unshift(newLog);
+      saveDatabase();
+      renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+      const container = document.getElementById("audit-log-container");
+      container.innerHTML = "";
+      database.auditLogs.slice(0, 100).forEach(log => {
+        const line = document.createElement("div");
+        line.className = "audit-log-line";
+        line.innerHTML = `
+          <span class="audit-time">[${log.time}]</span>
+          <span class="audit-tag">[${log.tag}]</span>
+          <span class="audit-msg">${log.message}</span>
+        `;
+        container.appendChild(line);
+      });
+      document.getElementById("audit-count").innerText = `${database.auditLogs.length} logs`;
+    }
+
+    function toggleAuditPanel() {
+      auditPanelExpanded = !auditPanelExpanded;
+      const panel = document.getElementById("audit-panel");
+      const icon = document.getElementById("audit-chevron-icon");
+      if (auditPanelExpanded) {
+        panel.classList.add("expanded");
+        icon.setAttribute("data-lucide", "chevron-down");
+      } else {
+        panel.classList.remove("expanded");
+        icon.setAttribute("data-lucide", "chevron-up");
+      }
+      lucide.createIcons();
+    }
+
+    // INIT METHOD
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      logEvent("SYSTEM_INIT", "Plataforma de Prescrição BNG Hub inicializada com sucesso.");
+      
+      // Auto-login doctor if exists to make prototyping fast, but default view is Login screen.
+      switchView('login');
+      updateHeaderUserMenu();
+      renderAuditLogs();
+    });
+
+    // ROUTING / VIEW SWITCHER
+    function switchView(viewId) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.add("active");
+        currentView = viewId;
+        logEvent("VIEW_NAVIGATED", `Navegou para a visão: ${viewId}`);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function switchActor(actor) {
+      currentActor = actor;
+      document.getElementById("sim-btn-medico").classList.remove("active");
+      document.getElementById("sim-btn-farmacia").classList.remove("active");
+      
+      if (actor === 'medico') {
+        document.getElementById("sim-btn-medico").classList.add("active");
+        if (loggedInDoctor) {
+          switchView('dashboard');
+        } else {
+          switchView('login');
+        }
+      } else {
+        document.getElementById("sim-btn-farmacia").classList.add("active");
+        switchView('pharmacist-portal');
+        closePharmacyDetails();
+      }
+      updateHeaderUserMenu();
+    }
+
+    function resetPrototypeData() {
+      localStorage.removeItem("bng_hub_db");
+      location.reload();
+    }
+
+    function goHome() {
+      if (currentActor === 'medico') {
+        if (loggedInDoctor) {
+          switchView('dashboard');
+        } else {
+          switchView('login');
+        }
+      } else {
+        switchView('pharmacist-portal');
+      }
+    }
+
+    function updateHeaderUserMenu() {
+      const menu = document.getElementById("header-user-menu");
+      menu.innerHTML = "";
+      
+      if (currentActor === 'medico') {
+        if (loggedInDoctor) {
+          menu.innerHTML = `
+            <div style="text-align: right; display:none; flex-direction:column; justify-content:center; align-items:flex-end;">
+              <span style="font-weight:600; font-size:14px;">${loggedInDoctor.fullName}</span>
+              <span style="font-size:12px; color:var(--cinza-medio);">CRM: ${loggedInDoctor.crm}</span>
+            </div>
+            <div class="avatar">${loggedInDoctor.fullName.charAt(0) + loggedInDoctor.fullName.charAt(loggedInDoctor.fullName.indexOf(" ") + 1)}</div>
+            <button class="btn btn-secondary" onclick="handleLogout()" style="padding: 8px 16px; min-height:38px; font-size:13px; border-radius:8px;">Sair</button>
+          `;
+          // Reveal the name block in desktop
+          if (window.innerWidth >= 768) {
+            menu.querySelector("div").style.display = "flex";
+          }
+        } else {
+          menu.innerHTML = `
+            <span style="font-size:14px; font-weight:500; color:var(--cinza-medio);">Área do Médico</span>
+            <button class="btn btn-primary" onclick="switchView('login')" style="padding: 8px 16px; min-height:38px; font-size:13px; border-radius:8px;">Acessar</button>
+          `;
+        }
+      } else {
+        menu.innerHTML = `
+          <span style="font-size:14px; font-weight:600; color:var(--verde-saude); display:flex; align-items:center; gap:6px;">
+            <i data-lucide="store" style="width:16px;"></i> Farmácia Conectada
+          </span>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    // FORM INPUT MASKS
+    function maskCPF(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 9) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6, 9)}-${v.slice(9)}`;
+      } else if (v.length > 6) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6)}`;
+      } else if (v.length > 3) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3)}`;
+      } else {
+        input.value = v;
+      }
+    }
+
+    function maskPhone(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 10) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else {
+        input.value = v;
+      }
+    }
+
+    function maskCEP(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (v.length > 8) v = v.slice(0, 8);
+      if (v.length > 5) {
+        input.value = `${v.slice(0, 5)}-${v.slice(5)}`;
+      } else {
+        input.value = v;
+      }
+    }
+
+    // LOGIN & PASSWORD RECOVERY LOGIC (TELA 1)
+    function toggleCaptcha() {
+      activeCaptcha = !activeCaptcha;
+      const box = document.getElementById("login-captcha-checkbox");
+      const check = box.querySelector("i");
+      
+      if (activeCaptcha) {
+        box.classList.add("checked");
+        box.setAttribute("aria-checked", "true");
+        check.style.display = "block";
+        logEvent("CAPTCHA_VALIDATED", "Validação 'Não sou um robô' realizada com sucesso.");
+      } else {
+        box.classList.remove("checked");
+        box.setAttribute("aria-checked", "false");
+        check.style.display = "none";
+      }
+      validateLoginForm();
+    }
+
+    function validateLoginForm() {
+      const email = document.getElementById("login-email").value;
+      const pass = document.getElementById("login-password").value;
+      const btn = document.getElementById("login-submit-btn");
+      
+      if (email.includes("@") && pass.length >= 3 && activeCaptcha) {
+        btn.disabled = false;
+      } else {
+        btn.disabled = true;
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const pass = document.getElementById("login-password").value;
+      
+      // Look up Doctor
+      const doc = database.physicians.find(p => p.email.toLowerCase() === email.toLowerCase() && p.password === pass);
+      
+      if (doc) {
+        loggedInDoctor = doc;
+        logEvent("ACCESS_GRANTED", `Médico logado com sucesso: Dr(a). ${doc.fullName} (CRM ${doc.crm})`);
+        document.getElementById("login-error-msg").style.display = "none";
+        
+        // Reset form
+        document.getElementById("login-form").reset();
+        activeCaptcha = false;
+        const box = document.getElementById("login-captcha-checkbox");
+        box.classList.remove("checked");
+        box.setAttribute("aria-checked", "false");
+        box.querySelector("i").style.display = "none";
+        document.getElementById("login-submit-btn").disabled = true;
+
+        updateHeaderUserMenu();
+        showDashboard();
+      } else {
+        logEvent("ACCESS_REJECTED", `Tentativa de login falhou para o e-mail: ${email}`);
+        document.getElementById("login-error-msg").style.display = "block";
+      }
+    }
+
+    function handleLogout() {
+      logEvent("PHYSICIAN_LOGOUT", `Médico Dr(a). ${loggedInDoctor.fullName} deslogou da plataforma.`);
+      loggedInDoctor = null;
+      updateHeaderUserMenu();
+      switchView('login');
+    }
+
+    function showRecoverPassword() {
+      document.getElementById("password-recovery-box").style.display = "block";
+      document.getElementById("recovery-success-msg").style.display = "none";
+    }
+
+    function hideRecoverPassword() {
+      document.getElementById("password-recovery-box").style.display = "none";
+    }
+
+    function handleSendPasswordRecovery() {
+      const email = document.getElementById("recovery-email").value;
+      if (!email.includes("@")) {
+        alert("Por favor, digite um e-mail válido.");
+        return;
+      }
+      logEvent("PASSWORD_RECOVERY_REQUESTED", `Instruções de recuperação de senha enviadas para: ${email}`);
+      document.getElementById("recovery-success-msg").style.display = "block";
+      document.getElementById("recovery-email").value = "";
+    }
+
+    // REGISTRATION LOGIC (TELA 2)
+    function updateRegCities() {
+      const stateSel = document.getElementById("reg-state");
+      const citySel = document.getElementById("reg-city");
+      const state = stateSel.value;
+      
+      citySel.innerHTML = "";
+      
+      if (!state) {
+        citySel.innerHTML = '<option value="">Selecione o Estado primeiro</option>';
+        return;
+      }
+      
+      citiesByState[state].forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.innerText = c;
+        citySel.appendChild(opt);
+      });
+    }
+
+    function nextRegStep(currStep) {
+      if (currStep === 1) {
+        const name = document.getElementById("reg-name").value;
+        const cpf = document.getElementById("reg-cpf").value;
+        const crm = document.getElementById("reg-crm").value;
+        const email = document.getElementById("reg-email").value;
+        const phone = document.getElementById("reg-phone").value;
+        const password = document.getElementById("reg-password").value;
+        
+        if (!name || !cpf || !crm || !email || !phone || !password) {
+          alert("Por favor, preencha todos os campos obrigatórios (incluindo a senha).");
+          return;
+        }
+        
+        tempDoctorData.fullName = name;
+        tempDoctorData.cpf = cpf;
+        tempDoctorData.crm = crm;
+        tempDoctorData.email = email;
+        tempDoctorData.phone = phone;
+        tempDoctorData.password = password;
+        
+        showRegStep(2);
+      } else if (currStep === 2) {
+        const cep = document.getElementById("reg-cep").value;
+        const street = document.getElementById("reg-street").value;
+        const num = document.getElementById("reg-number").value;
+        const neighborhood = document.getElementById("reg-neighborhood").value;
+        const state = document.getElementById("reg-state").value;
+        const city = document.getElementById("reg-city").value;
+        
+        if (!cep || !street || !num || !neighborhood || !state || !city) {
+          alert("Por favor, preencha todos os campos obrigatórios de endereço.");
+          return;
+        }
+        
+        tempDoctorData.address = {
+          cep: cep, street: street, number: num,
+          neighborhood: neighborhood, complement: document.getElementById("reg-complement").value,
+          state: state, city: city
+        };
+        
+        showRegStep(3);
+      }
+    }
+
+    function prevRegStep(currStep) {
+      showRegStep(currStep - 1);
+    }
+
+    function showRegStep(step) {
+      regStep = step;
+      document.querySelectorAll("#view-register .step-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll("#view-register .step-node").forEach(n => n.classList.remove("active", "completed"));
+      
+      document.getElementById(`reg-panel-${step}`).classList.add("active");
+      
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById(`reg-step-${i}`);
+        if (i < step) {
+          node.classList.add("completed");
+        } else if (i === step) {
+          node.classList.add("active");
+        }
+      }
+    }
+
+    function saveRegCert(config) {
+      if (config) {
+        const certType = document.querySelector('input[name="reg-cert-type"]:checked').value;
+        tempDoctorData.certificateType = certType;
+        tempDoctorData.certificateStatus = "Configurado";
+        logEvent("PHYSICIAN_CERTIFICATE_CONFIGURED", `Certificado do tipo [${certType}] configurado no cadastro inicial.`);
+      } else {
+        tempDoctorData.certificateType = "Nenhum";
+        tempDoctorData.certificateStatus = "Não configurado";
+        logEvent("PHYSICIAN_CERTIFICATE_CONFIGURED", "Cadastro prosseguiu sem configurar certificado.");
+      }
+      
+      // Save Doctor into database
+      const newDocId = "d" + (database.physicians.length + 1);
+      const newDoc = {
+        id: newDocId,
+        ...tempDoctorData
+      };
+      
+      database.physicians.push(newDoc);
+      saveDatabase();
+      loggedInDoctor = newDoc;
+      logEvent("PHYSICIAN_CREATED", `Novo médico cadastrado: Dr(a). ${newDoc.fullName} (CRM: ${newDoc.crm})`);
+      
+      showRegStep(4);
+    }
+
+    function goToDashboardFromRegister() {
+      updateHeaderUserMenu();
+      showDashboard();
+    }
+
+    // DASHBOARD & MODAL CERT CONFIG
+    function showDashboard() {
+      switchView('dashboard');
+      document.getElementById("dashboard-welcome-msg").innerText = `Bem-vindo, Dr(a). ${loggedInDoctor.fullName}.`;
+      
+      // Load cert visual indicators
+      const certLbl = document.getElementById("dashboard-cert-type-lbl");
+      const certStat = document.getElementById("dashboard-cert-status-lbl");
+      const iconBg = document.getElementById("dashboard-cert-icon-bg");
+      
+      if (loggedInDoctor.certificateStatus === "Configurado") {
+        certLbl.innerText = loggedInDoctor.certificateType;
+        certStat.innerText = "Configurado";
+        iconBg.style.background = "var(--verde-claro)";
+        iconBg.style.color = "var(--verde-saude)";
+      } else {
+        certLbl.innerText = "Sem Certificado";
+        certStat.innerText = "Não configurado";
+        iconBg.style.background = "var(--vermelho-claro)";
+        iconBg.style.color = "var(--vermelho-erro)";
+      }
+      
+      // Update statistics
+      const doctorPrescriptions = database.prescriptions.filter(p => p.physicianId === loggedInDoctor.id);
+      document.getElementById("stats-total-presc").innerText = doctorPrescriptions.length;
+      document.getElementById("stats-signed-presc").innerText = doctorPrescriptions.filter(p => p.status === "Assinada" || p.status === "Dispensada").length;
+      
+      renderPrescriptionsTable();
+    }
+
+    function renderPrescriptionsTable() {
+      const tbody = document.getElementById("prescription-table-body");
+      tbody.innerHTML = "";
+      
+      const doctorPrescriptions = database.prescriptions.filter(p => p.physicianId === loggedInDoctor.id);
+      
+      if (doctorPrescriptions.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; color:var(--cinza-medio); padding:32px;">Nenhum documento emitido até o momento.</td>
+          </tr>
+        `;
+        return;
+      }
+      
+      doctorPrescriptions.forEach(p => {
+        const patient = database.patients.find(pat => pat.id === p.patientId);
+        const patientName = patient ? patient.fullName : "Não Informado";
+        
+        let statusBadge = "";
+        if (p.status === "Assinada") {
+          statusBadge = `<span class="badge badge-positive">Assinada</span>`;
+        } else if (p.status === "Dispensada") {
+          statusBadge = `<span class="badge badge-positive" style="background:var(--azul-suave); color:var(--azul-tecnologia);">Dispensada</span>`;
+        } else {
+          statusBadge = `<span class="badge badge-warning">Pendente</span>`;
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-family:monospace; font-weight:600; color:var(--azul-institucional);">${p.code}</td>
+          <td><strong>${p.category}</strong></td>
+          <td>${patientName}</td>
+          <td>${p.issueDate}</td>
+          <td>${statusBadge}</td>
+          <td>
+            <button class="btn btn-secondary" onclick="viewPrescriptionDetail('${p.id}')" style="padding:6px 12px; min-height:36px; font-size:13px; border-radius:6px; font-weight:500;">
+              Visualizar
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openConfigCertModal() {
+      openModal("modal-cert-config");
+    }
+
+    function saveDoctorCertificate() {
+      const type = document.querySelector('input[name="modal-cert-type"]:checked').value;
+      loggedInDoctor.certificateType = type;
+      loggedInDoctor.certificateStatus = "Configurado";
+      saveDatabase();
+      closeModal("modal-cert-config");
+      showDashboard();
+      logEvent("PHYSICIAN_CERTIFICATE_CONFIGURED", `Certificado do tipo [${type}] atualizado nas configurações do médico.`);
+    }
+
+    // MODAL WINDOW CONTROL
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = "flex";
+      logEvent("MODAL_OPENED", `Modal aberto: ${modalId}`);
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+      logEvent("MODAL_CLOSED", `Modal fechado: ${modalId}`);
+    }
+
+    function updateModalCities(type) {
+      const state = document.getElementById(`modal-${type}-state`).value;
+      const citySel = document.getElementById(`modal-${type}-city`);
+      
+      citySel.innerHTML = "";
+      if (!state) {
+        citySel.innerHTML = '<option value="">Selecione o Estado primeiro</option>';
+        return;
+      }
+      
+      citiesByState[state].forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.innerText = c;
+        citySel.appendChild(opt);
+      });
+    }
+
+    // PRESCRIPTION WIZARD LOGIC (STEPS 1 TO 7)
+    function startNewPrescription() {
+      prescStep = 1;
+      // Reset prescription state
+      activePrescription = {
+        category: "Atestado Médico",
+        patientId: "",
+        medications: [],
+        healthcareFacilityId: "",
+        status: "Pendente"
+      };
+      
+      document.getElementById("patient-search-input").value = "";
+      clearSelectedPatient();
+      
+      document.getElementById("facility-search-input").value = "";
+      clearSelectedFacility();
+      
+      document.getElementById("medication-search-input").value = "";
+      document.getElementById("medications-selected-list").innerHTML = "";
+      
+      showPrescStep(1);
+      switchView('prescription-wizard');
+    }
+
+    function selectPrescCategory(cat, el) {
+      activePrescription.category = cat;
+      
+      // Style active state
+      document.querySelectorAll(".category-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      
+      logEvent("PRESCRIPTION_CATEGORY_SELECTED", `Categoria selecionada: ${cat}`);
+    }
+
+    function showPrescStep(step) {
+      prescStep = step;
+      document.querySelectorAll("#view-prescription-wizard .step-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`wiz-step-${step}`).classList.add("active");
+      
+      document.getElementById("wizard-step-indicator").innerText = `Etapa ${step} de 7`;
+      
+      // Title modifications
+      const titles = [
+        "Selecionar Categoria",
+        "Selecionar Paciente",
+        "Medicamentos & Posologia",
+        "Local de Atendimento",
+        "Resumo da Emissão",
+        "Assinatura ICP-Brasil",
+        "Compartilhar com Paciente"
+      ];
+      document.getElementById("wizard-title").innerText = titles[step - 1];
+      
+      // Control buttons visibility
+      const prevBtn = document.getElementById("wizard-prev-btn");
+      const nextBtn = document.getElementById("wizard-next-btn");
+      
+      prevBtn.style.display = "inline-flex";
+      nextBtn.style.display = "inline-flex";
+      document.getElementById("wizard-navigation-footer").style.display = "flex";
+      
+      if (step === 1) {
+        prevBtn.style.display = "none";
+      } else if (step === 5) {
+        nextBtn.innerText = "Salvar Documento";
+      } else if (step === 6) {
+        nextBtn.innerText = "Salvar Assinatura";
+      } else if (step === 7) {
+        document.getElementById("wizard-navigation-footer").style.display = "none";
+      } else {
+        nextBtn.innerText = "Avançar";
+      }
+      
+      // Step 5 load summary
+      if (step === 5) {
+        loadPrescriptionReview();
+      }
+      
+      // Step 6 load cert labels
+      if (step === 6) {
+        const certTypeLbl = document.getElementById("sign-cert-type-label");
+        const certStatLbl = document.getElementById("sign-cert-status-label");
+        const warning = document.getElementById("sign-error-warning");
+        
+        if (loggedInDoctor.certificateStatus === "Configurado") {
+          certTypeLbl.innerText = loggedInDoctor.certificateType;
+          certStatLbl.innerText = "Ativo & Pronto";
+          warning.style.display = "none";
+        } else {
+          certTypeLbl.innerText = "Não Configurado";
+          certStatLbl.innerText = "Configuração em falta";
+          warning.style.display = "block";
+        }
+      }
+      
+      // Step 7 load codes
+      if (step === 7) {
+        // Find latest prescription created
+        const doctorPrescriptions = database.prescriptions.filter(p => p.physicianId === loggedInDoctor.id);
+        const latest = doctorPrescriptions[doctorPrescriptions.length - 1];
+        
+        if (latest) {
+          document.getElementById("share-prescription-code").innerText = latest.code;
+          document.getElementById("share-public-link").innerText = `https://bnghub.com/prescription/${latest.id}`;
+          document.getElementById("share-public-link").href = `#`;
+        }
+      }
+    }
+
+    function navigateWizard(direction) {
+      const nextStep = prescStep + direction;
+      
+      if (direction === 1) {
+        // Validações obrigatórias
+        if (prescStep === 2 && !activePrescription.patientId) {
+          alert("Selecione um paciente para prosseguir.");
+          return;
+        }
+        if (prescStep === 3) {
+          if (activePrescription.category === "Receituário") {
+            if (activePrescription.medications.length === 0) {
+              alert("Por favor, adicione pelo menos um medicamento.");
+              return;
+            }
+            // Verify posologies are configured
+            let missingPosology = false;
+            activePrescription.medications.forEach(m => {
+              if (!m.dose || !m.form || !m.route || !m.frequency || !m.duration) {
+                missingPosology = true;
+              }
+            });
+            if (missingPosology) {
+              alert("Por favor, configure e salve a posologia de todos os medicamentos.");
+              return;
+            }
+          }
+        }
+        if (prescStep === 4 && !activePrescription.healthcareFacilityId) {
+          alert("Selecione um local de atendimento.");
+          return;
+        }
+        
+        if (prescStep === 5) {
+          // SAVE PRESCRIPTION (RN-09)
+          savePrescriptionDocument();
+          showPrescStep(6);
+          return;
+        }
+        
+        if (prescStep === 6) {
+          // SIGN PRESCRIPTION (RN-10)
+          signPrescriptionDocument();
+          showPrescStep(7);
+          return;
+        }
+      }
+      
+      showPrescStep(nextStep);
+    }
+
+    // PATIENT AUTOCOMPLETE SEARCH & DIALOG
+    function handlePatientSearch(input) {
+      const list = document.getElementById("patient-search-results");
+      const val = input.value.trim().toLowerCase();
+      
+      list.innerHTML = "";
+      if (val.length < 3) {
+        list.style.display = "none";
+        return;
+      }
+      
+      const filtered = database.patients.filter(p => p.fullName.toLowerCase().includes(val) || p.cpf.replace(/\D/g, "").includes(val));
+      
+      filtered.forEach(p => {
+        const item = document.createElement("div");
+        item.className = "autocomplete-item";
+        item.innerHTML = `
+          <div>
+            <strong>${p.fullName}</strong>
+            <div style="font-size:12px; color:var(--cinza-medio);">CPF: ${p.cpf}</div>
+          </div>
+          <span style="font-size:12px; color:var(--azul-institucional); font-weight:600;">Selecionar</span>
+        `;
+        item.onclick = () => selectPatient(p);
+        list.appendChild(item);
+      });
+      
+      // Adicionar novo botão
+      const btn = document.createElement("button");
+      btn.className = "autocomplete-add-new";
+      btn.innerHTML = `<i data-lucide="plus" style="width:16px;"></i> + Adicionar Paciente`;
+      btn.onclick = (e) => {
+        e.preventDefault();
+        openModal('modal-patient');
+        list.style.display = "none";
+      };
+      list.appendChild(btn);
+      
+      list.style.display = "block";
+      lucide.createIcons();
+    }
+
+    function selectPatient(patient) {
+      activePrescription.patientId = patient.id;
+      
+      document.getElementById("sel-patient-name").innerText = patient.fullName;
+      document.getElementById("sel-patient-cpf").innerText = patient.cpf;
+      document.getElementById("sel-patient-birth").innerText = patient.birthDate;
+      document.getElementById("selected-patient-box").style.display = "block";
+      
+      document.getElementById("patient-search-input").value = "";
+      document.getElementById("patient-search-results").style.display = "none";
+      
+      logEvent("PATIENT_SELECTED", `Paciente selecionado: ${patient.fullName} (ID: ${patient.id})`);
+    }
+
+    function clearSelectedPatient() {
+      activePrescription.patientId = "";
+      document.getElementById("selected-patient-box").style.display = "none";
+    }
+
+    function saveNewPatientModal() {
+      const name = document.getElementById("modal-patient-name").value;
+      const cpf = document.getElementById("modal-patient-cpf").value;
+      const birth = document.getElementById("modal-patient-birth").value;
+      const sex = document.getElementById("modal-patient-sex").value;
+      const email = document.getElementById("modal-patient-email").value;
+      const phone = document.getElementById("modal-patient-phone").value;
+      
+      const cep = document.getElementById("modal-patient-cep").value;
+      const street = document.getElementById("modal-patient-street").value;
+      const num = document.getElementById("modal-patient-number").value;
+      const neighborhood = document.getElementById("modal-patient-neighborhood").value;
+      const state = document.getElementById("modal-patient-state").value;
+      const city = document.getElementById("modal-patient-city").value;
+      
+      if (!name || !cpf || !birth || !sex || !email || !phone || !cep || !street || !num || !neighborhood || !state || !city) {
+        alert("Por favor, preencha todos os campos obrigatórios.");
+        return;
+      }
+      
+      const newPat = {
+        id: "p" + (database.patients.length + 1),
+        fullName: name, cpf: cpf, birthDate: birth, sex: sex, email: email, phone: phone,
+        address: { cep: cep, street: street, number: num, neighborhood: neighborhood, complement: document.getElementById("modal-patient-complement").value, state: state, city: city }
+      };
+      
+      database.patients.push(newPat);
+      saveDatabase();
+      
+      logEvent("PATIENT_CREATED", `Novo paciente cadastrado e selecionado via modal: ${name}`);
+      selectPatient(newPat);
+      
+      // Reset & Close
+      closeModal('modal-patient');
+    }
+
+    // MEDICATION AUTOCOMPLETE SEARCH & CARDS
+    function handleMedicationSearch(input) {
+      const list = document.getElementById("medication-search-results");
+      const val = input.value.trim().toLowerCase();
+      
+      list.innerHTML = "";
+      if (val.length < 2) {
+        list.style.display = "none";
+        return;
+      }
+      
+      const filtered = database.medications.filter(m => m.name.toLowerCase().includes(val));
+      
+      filtered.forEach(m => {
+        const item = document.createElement("div");
+        item.className = "autocomplete-item";
+        item.innerHTML = `
+          <span>${m.name}</span>
+          <span style="font-size:12px; color:var(--azul-institucional); font-weight:600;">Adicionar</span>
+        `;
+        item.onclick = () => addMedication(m.name);
+        list.appendChild(item);
+      });
+      
+      // Auto-cadastro de novo medicamento
+      const btn = document.createElement("button");
+      btn.className = "autocomplete-add-new";
+      btn.innerHTML = `<i data-lucide="plus" style="width:16px;"></i> Cadastrar Novo "${input.value}"`;
+      btn.onclick = (e) => {
+        e.preventDefault();
+        addMedication(input.value);
+        list.style.display = "none";
+      };
+      list.appendChild(btn);
+      
+      list.style.display = "block";
+      lucide.createIcons();
+    }
+
+    function addMedication(medName) {
+      // Avoid duplicate
+      if (activePrescription.medications.find(m => m.name.toLowerCase() === medName.toLowerCase())) {
+        alert("Este medicamento já foi adicionado.");
+        return;
+      }
+      
+      const newMedId = "m" + (activePrescription.medications.length + 1);
+      const newMed = {
+        medicationId: newMedId,
+        name: medName,
+        dose: "", form: "", route: "VO", frequency: "", duration: "", notes: "",
+        saved: false
+      };
+      
+      activePrescription.medications.push(newMed);
+      document.getElementById("medication-search-input").value = "";
+      document.getElementById("medication-search-results").style.display = "none";
+      
+      renderMedicationPosologyCards();
+      logEvent("MEDICATION_ADDED", `Medicamento adicionado à prescrição: ${medName}`);
+    }
+
+    function renderMedicationPosologyCards() {
+      const container = document.getElementById("medications-selected-list");
+      container.innerHTML = "";
+      
+      activePrescription.medications.forEach((m, idx) => {
+        const card = document.createElement("div");
+        card.className = "posology-card";
+        
+        if (m.saved) {
+          // Render collapsed card
+          card.innerHTML = `
+            <div class="posology-card-header">
+              <div>
+                <strong style="color:var(--azul-institucional); font-size:16px;">${m.name}</strong>
+                <div style="font-size:13px; color:var(--cinza-medio); margin-top:4px;">
+                  Posologia: ${m.dose} (${m.form}) por via ${m.route} de ${m.frequency} em ${m.frequency} horas por ${m.duration}.
+                </div>
+              </div>
+              <div style="display:flex; gap:12px;">
+                <button class="btn btn-secondary" onclick="editPosology('${m.medicationId}')" style="padding:6px 12px; min-height:36px; font-size:13px; border-radius:6px;">Editar</button>
+                <button class="btn btn-danger" onclick="removeMedication('${m.medicationId}')" style="padding:6px 12px; min-height:36px; font-size:13px; border-radius:6px;">Excluir</button>
+              </div>
+            </div>
+          `;
+        } else {
+          // Render full edit form card
+          card.innerHTML = `
+            <div class="posology-card-header">
+              <strong style="color:var(--azul-institucional); font-size:16px;">Configurar Posologia: ${m.name}</strong>
+              <button class="btn btn-danger" onclick="removeMedication('${m.medicationId}')" style="padding:6px 12px; min-height:36px; font-size:13px; border-radius:6px;">Excluir</button>
+            </div>
+            <div class="posology-card-body">
+              <div class="form-row form-row-3">
+                <div class="form-group">
+                  <label>Dose *</label>
+                  <input type="text" id="pos-dose-${m.medicationId}" class="form-control" placeholder="Ex: 1 comprimido, 5ml" value="${m.dose}">
+                </div>
+                <div class="form-group">
+                  <label>Forma Farmacêutica *</label>
+                  <input type="text" id="pos-form-${m.medicationId}" class="form-control" placeholder="Ex: Comprimido, Xarope, Suspensão" value="${m.form}">
+                </div>
+                <div class="form-group">
+                  <label>Via de Administração *</label>
+                  <select id="pos-route-${m.medicationId}" class="form-control">
+                    <option value="VO" ${m.route==='VO'?'selected':''}>VO - Via Oral</option>
+                    <option value="IV" ${m.route==='IV'?'selected':''}>IV - Intravenosa</option>
+                    <option value="IM" ${m.route==='IM'?'selected':''}>IM - Intramuscular</option>
+                    <option value="VR" ${m.route==='VR'?'selected':''}>VR - Via Retal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label>Frequência *</label>
+                  <input type="text" id="pos-freq-${m.medicationId}" class="form-control" placeholder="Ex: 8/8 horas, dose única" value="${m.frequency}">
+                </div>
+                <div class="form-group">
+                  <label>Duração *</label>
+                  <input type="text" id="pos-dur-${m.medicationId}" class="form-control" placeholder="Ex: 7 dias, contínuo" value="${m.duration}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Condições Especiais / Observações</label>
+                <input type="text" id="pos-notes-${m.medicationId}" class="form-control" placeholder="Ex: Tomar em jejum, evitar consumo de álcool" value="${m.notes}">
+              </div>
+              <button class="btn btn-primary" onclick="savePosology('${m.medicationId}')" style="width:100%;">Salvar Posologia</button>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+      
+      // Update Lucide
+      lucide.createIcons();
+    }
+
+    function savePosology(medId) {
+      const m = activePrescription.medications.find(med => med.medicationId === medId);
+      if (m) {
+        const dose = document.getElementById(`pos-dose-${medId}`).value;
+        const form = document.getElementById(`pos-form-${medId}`).value;
+        const route = document.getElementById(`pos-route-${medId}`).value;
+        const freq = document.getElementById(`pos-freq-${medId}`).value;
+        const dur = document.getElementById(`pos-dur-${medId}`).value;
+        const notes = document.getElementById(`pos-notes-${medId}`).value;
+        
+        if (!dose || !form || !route || !freq || !dur) {
+          alert("Por favor, preencha todos os campos obrigatórios da posologia.");
+          return;
+        }
+        
+        m.dose = dose;
+        m.form = form;
+        m.route = route;
+        m.frequency = freq;
+        m.duration = dur;
+        m.notes = notes;
+        m.saved = true;
+        
+        renderMedicationPosologyCards();
+        logEvent("DOSAGE_REGISTERED", `Posologia salva para o medicamento: ${m.name}`);
+      }
+    }
+
+    function editPosology(medId) {
+      const m = activePrescription.medications.find(med => med.medicationId === medId);
+      if (m) {
+        m.saved = false;
+        renderMedicationPosologyCards();
+      }
+    }
+
+    function removeMedication(medId) {
+      const idx = activePrescription.medications.findIndex(m => m.medicationId === medId);
+      if (idx !== -1) {
+        const removed = activePrescription.medications.splice(idx, 1);
+        renderMedicationPosologyCards();
+        logEvent("MEDICATION_REMOVED", `Medicamento removido: ${removed[0].name}`);
+      }
+    }
+
+    // HEALTHCARE FACILITY AUTOCOMPLETE & DIALOG
+    function handleFacilitySearch(input) {
+      const list = document.getElementById("facility-search-results");
+      const val = input.value.trim().toLowerCase();
+      
+      list.innerHTML = "";
+      if (val.length < 3) {
+        list.style.display = "none";
+        return;
+      }
+      
+      const filtered = database.facilities.filter(f => f.name.toLowerCase().includes(val));
+      
+      filtered.forEach(f => {
+        const item = document.createElement("div");
+        item.className = "autocomplete-item";
+        item.innerHTML = `
+          <div>
+            <strong>${f.name}</strong>
+            <div style="font-size:12px; color:var(--cinza-medio);">Contato: ${f.email}</div>
+          </div>
+          <span style="font-size:12px; color:var(--azul-institucional); font-weight:600;">Selecionar</span>
+        `;
+        item.onclick = () => selectFacility(f);
+        list.appendChild(item);
+      });
+      
+      // Adicionar novo botão de local
+      const btn = document.createElement("button");
+      btn.className = "autocomplete-add-new";
+      btn.innerHTML = `<i data-lucide="plus" style="width:16px;"></i> + Adicionar Local de Atendimento`;
+      btn.onclick = (e) => {
+        e.preventDefault();
+        openModal('modal-facility');
+        list.style.display = "none";
+      };
+      list.appendChild(btn);
+      
+      list.style.display = "block";
+      lucide.createIcons();
+    }
+
+    function selectFacility(facility) {
+      activePrescription.healthcareFacilityId = facility.id;
+      
+      document.getElementById("sel-facility-name").innerText = facility.name;
+      document.getElementById("sel-facility-contact").innerText = facility.email;
+      document.getElementById("sel-facility-phone").innerText = facility.phone;
+      document.getElementById("selected-facility-box").style.display = "block";
+      
+      document.getElementById("facility-search-input").value = "";
+      document.getElementById("facility-search-results").style.display = "none";
+      
+      logEvent("HEALTHCARE_FACILITY_SELECTED", `Local de atendimento selecionado: ${facility.name}`);
+    }
+
+    function clearSelectedFacility() {
+      activePrescription.healthcareFacilityId = "";
+      document.getElementById("selected-facility-box").style.display = "none";
+    }
+
+    function saveNewFacilityModal() {
+      const name = document.getElementById("modal-facility-name").value;
+      const email = document.getElementById("modal-facility-email").value;
+      const phone = document.getElementById("modal-facility-phone").value;
+      
+      const cep = document.getElementById("modal-facility-cep").value;
+      const street = document.getElementById("modal-facility-street").value;
+      const num = document.getElementById("modal-facility-number").value;
+      const neighborhood = document.getElementById("modal-facility-neighborhood").value;
+      const state = document.getElementById("modal-facility-state").value;
+      const city = document.getElementById("modal-facility-city").value;
+      
+      if (!name || !email || !phone || !cep || !street || !num || !neighborhood || !state || !city) {
+        alert("Por favor, preencha todos os campos obrigatórios.");
+        return;
+      }
+      
+      const newFac = {
+        id: "f" + (database.facilities.length + 1),
+        name: name, email: email, phone: phone,
+        address: { cep: cep, street: street, number: num, neighborhood: neighborhood, complement: document.getElementById("modal-facility-complement").value, state: state, city: city }
+      };
+      
+      database.facilities.push(newFac);
+      saveDatabase();
+      
+      logEvent("HEALTHCARE_FACILITY_CREATED", `Novo local de atendimento criado e selecionado via modal: ${name}`);
+      selectFacility(newFac);
+      
+      closeModal('modal-facility');
+    }
+
+    // WIZARD REVIEW & DOCUMENT SIGN/SAVE LOGIC
+    function loadPrescriptionReview() {
+      // Set review title/categories
+      document.getElementById("review-category").innerText = activePrescription.category.toUpperCase();
+      
+      // Patient Info
+      const patient = database.patients.find(p => p.id === activePrescription.patientId);
+      if (patient) {
+        document.getElementById("review-patient-desc").innerText = patient.fullName;
+        document.getElementById("review-patient-sub").innerText = `CPF: ${patient.cpf} | Data de Nasc.: ${patient.birthDate} | Telefone: ${patient.phone}`;
+      }
+      
+      // Meds review
+      const medSection = document.getElementById("review-medications-section");
+      const medList = document.getElementById("review-medications-list");
+      medList.innerHTML = "";
+      
+      if (activePrescription.category === "Receituário") {
+        medSection.style.display = "block";
+        activePrescription.medications.forEach(m => {
+          const div = document.createElement("div");
+          div.style.background = "var(--cinza-suave)";
+          div.style.padding = "12px 16px";
+          div.style.borderRadius = "8px";
+          div.innerHTML = `
+            <strong>${m.name}</strong>
+            <div style="font-size:13px; color:var(--cinza-escuro); margin-top:4px;">
+              Dose: ${m.dose} | Forma: ${m.form} | Via: ${m.route} | Frequência: ${m.frequency} | Duração: ${m.duration}
+            </div>
+            ${m.notes ? `<div style="font-size:12px; color:var(--cinza-medio); margin-top:2px;">OBS: ${m.notes}</div>` : ''}
+          `;
+          medList.appendChild(div);
+        });
+      } else {
+        medSection.style.display = "none";
+      }
+      
+      // Facility Info
+      const facility = database.facilities.find(f => f.id === activePrescription.healthcareFacilityId);
+      if (facility) {
+        document.getElementById("review-facility-desc").innerText = facility.name;
+        document.getElementById("review-facility-sub").innerText = `E-mail: ${facility.email} | Telefone: ${facility.phone} | Cidade: ${facility.address.city}/${facility.address.state}`;
+      }
+    }
+
+    function savePrescriptionDocument() {
+      // Validate once again
+      if (!activePrescription.category || !activePrescription.patientId || !activePrescription.healthcareFacilityId) {
+        return;
+      }
+      
+      // Generate unique properties
+      const id = "presc_" + Date.now();
+      const code = "BNG-" + String(Math.floor(100 + Math.random() * 900)) + "-" + String(Math.floor(100 + Math.random() * 900));
+      const today = new Date().toLocaleDateString("pt-BR");
+      
+      const newDocument = {
+        id: id,
+        code: code,
+        category: activePrescription.category,
+        patientId: activePrescription.patientId,
+        physicianId: loggedInDoctor.id,
+        healthcareFacilityId: activePrescription.healthcareFacilityId,
+        issueDate: today,
+        status: "Pendente",
+        medications: [...activePrescription.medications]
+      };
+      
+      database.prescriptions.push(newDocument);
+      saveDatabase();
+      
+      logEvent("PRESCRIPTION_SAVED", `Prescrição salva sob o código [${code}]. Status: Pendente de Assinatura.`);
+    }
+
+    function signPrescriptionDocument() {
+      // Verify signature method selected
+      const certMethod = document.querySelector('input[name="sign-cert-method"]:checked').value;
+      
+      // Find the last prescription (the one just saved)
+      const docList = database.prescriptions.filter(p => p.physicianId === loggedInDoctor.id);
+      const latest = docList[docList.length - 1];
+      
+      if (latest) {
+        latest.status = "Assinada";
+        latest.digitalSignature = {
+          signedBy: loggedInDoctor.fullName,
+          crm: loggedInDoctor.crm,
+          cpf: loggedInDoctor.cpf,
+          certificateType: certMethod,
+          timestamp: new Date().toISOString()
+        };
+        
+        // Auto configure doctor cert if not configured previously
+        if (loggedInDoctor.certificateStatus !== "Configurado") {
+          loggedInDoctor.certificateType = certMethod;
+          loggedInDoctor.certificateStatus = "Configurado";
+        }
+        
+        saveDatabase();
+        logEvent("SIGNED_BY_PHYSICIAN", `Documento [${latest.code}] assinado digitalmente por Dr(a). ${loggedInDoctor.fullName} (CRM: ${loggedInDoctor.crm}) via [${certMethod}].`);
+      }
+    }
+
+    function simulateShare(channel) {
+      logEvent("DOCUMENT_SHARED", `Documento compartilhado via: ${channel}`);
+      alert(`Simulação: Prescrição compartilhada com o paciente via ${channel}!`);
+    }
+
+    function viewPrescriptionDetail(prescId) {
+      // Load details into reviews and simulate viewing publicly
+      const p = database.prescriptions.find(presc => presc.id === prescId);
+      if (p) {
+        // Toggle view
+        alert(`Visualizando documento: ${p.code}. Para fins do protótipo, você também pode localizá-lo no Portal do Farmacêutico digitando o código: ${p.code}`);
+        
+        // Simular transição direta para farmácia
+        document.getElementById("pharmacy-code-input").value = p.code;
+        switchActor('farmaceutico');
+        handlePharmacySearch();
+      }
+    }
+
+    // PHARMACIST PORTAL LOGIC
+    function simulateQRScan() {
+      // Take first signed prescription in db as mock
+      const signed = database.prescriptions.find(p => p.status === "Assinada" || p.status === "Dispensada");
+      if (signed) {
+        document.getElementById("pharmacy-code-input").value = signed.code;
+        logEvent("QR_SCAN_SIMULATED", `Leitura de QR Code simulou o código da prescrição: ${signed.code}`);
+        handlePharmacySearch();
+      } else {
+        alert("Nenhuma receita assinada em sistema para simular a leitura do QR Code.");
+      }
+    }
+
+    function handlePharmacySearch() {
+      const code = document.getElementById("pharmacy-code-input").value.trim().toUpperCase();
+      const presc = database.prescriptions.find(p => p.code.toUpperCase() === code);
+      
+      if (!presc) {
+        document.getElementById("pharmacy-search-error").style.display = "block";
+        document.getElementById("pharmacy-details-card").style.display = "none";
+        logEvent("PRESCRIPTION_NOT_FOUND", `Busca falhou para o código da receita: ${code}`);
+        return;
+      }
+      
+      document.getElementById("pharmacy-search-error").style.display = "none";
+      logEvent("PRESCRIPTION_LOCATED", `Prescrição [${presc.code}] localizada com sucesso no portal farmacêutico.`);
+      
+      // Load details
+      document.getElementById("pharm-presc-code").innerText = presc.code;
+      document.getElementById("pharm-presc-category").innerText = presc.category.toUpperCase();
+      
+      const doc = database.physicians.find(d => d.id === presc.physicianId);
+      document.getElementById("pharm-doctor-name").innerText = doc ? doc.fullName : "Médico Desconhecido";
+      document.getElementById("pharm-doctor-crm").innerText = doc ? `CRM: ${doc.crm} | E-mail: ${doc.email}` : "";
+      
+      const patient = database.patients.find(pat => pat.id === presc.patientId);
+      document.getElementById("pharm-patient-name").innerText = patient ? patient.fullName : "Paciente Desconhecido";
+      document.getElementById("pharm-patient-cpf").innerText = patient ? `CPF: ${patient.cpf} | Contato: ${patient.phone}` : "";
+      
+      // Signature status check (Telas 16 e 17)
+      const badgeContainer = document.getElementById("pharm-validation-badge-container");
+      badgeContainer.innerHTML = "";
+      
+      let validationStatusText = "";
+      if (presc.status === "Assinada" || presc.status === "Dispensada") {
+        badgeContainer.innerHTML = `
+          <span class="badge badge-positive"><i data-lucide="shield-check" style="width:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Assinatura ICP-Brasil Válida</span>
+        `;
+        validationStatusText = "VALIDATED";
+      } else {
+        badgeContainer.innerHTML = `
+          <span class="badge badge-warning"><i data-lucide="alert-triangle" style="width:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Assinatura Inválida / Pendente</span>
+        `;
+        validationStatusText = "REJECTED";
+      }
+      
+      logEvent("SIGNATURE_VALIDATION", `Gateway de assinatura de documentos retornou status: ${validationStatusText}`);
+      
+      // Medications lists
+      const medList = document.getElementById("pharm-medications-list");
+      medList.innerHTML = "";
+      
+      if (presc.medications && presc.medications.length > 0) {
+        presc.medications.forEach(m => {
+          const item = document.createElement("div");
+          item.style.border = "1px solid var(--cinza-claro)";
+          item.style.padding = "16px";
+          item.style.borderRadius = "10px";
+          item.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${m.name}</strong>
+              <span class="badge badge-informative" style="font-size:11px;">Via: ${m.route}</span>
+            </div>
+            <div style="font-size:13px; color:var(--cinza-medio); margin-top:6px;">
+              Posologia: ${m.dose} (${m.form}) | Frequência: ${m.frequency} | Duração: ${m.duration}
+            </div>
+            ${m.notes ? `<div style="font-size:12px; color:var(--cinza-medio); margin-top:2px;">Observações médicas: ${m.notes}</div>` : ''}
+          `;
+          medList.appendChild(item);
+        });
+      } else {
+        medList.innerHTML = `<p style="font-style:italic;">Nenhum medicamento listado para esta categoria de documento.</p>`;
+      }
+      
+      // Check if already dispensed
+      const dispForm = document.getElementById("pharm-dispense-form-section");
+      const dispSucc = document.getElementById("pharm-dispense-success-section");
+      
+      if (presc.status === "Dispensada") {
+        dispForm.style.display = "none";
+        dispSucc.style.display = "block";
+        document.getElementById("pharm-dispensed-pharmacist").innerText = presc.dispensationDetails ? presc.dispensationDetails.pharmacistName : "Não Informado";
+      } else {
+        dispForm.style.display = "block";
+        dispSucc.style.display = "none";
+      }
+      
+      document.getElementById("pharmacy-details-card").style.display = "block";
+      lucide.createIcons();
+    }
+
+    function handleRegisterDispensation() {
+      const name = document.getElementById("pharm-name-input").value;
+      const crf = document.getElementById("pharm-crf-input").value;
+      const cert = document.getElementById("pharm-certificate-select").value;
+      const notes = document.getElementById("pharm-notes-input").value;
+      
+      if (!name || !crf) {
+        alert("Por favor, preencha todos os campos obrigatórios do farmacêutico.");
+        return;
+      }
+      
+      // Find prescription and update status
+      const code = document.getElementById("pharm-presc-code").innerText;
+      const presc = database.prescriptions.find(p => p.code === code);
+      
+      if (presc) {
+        presc.status = "Dispensada";
+        presc.dispensationDetails = {
+          pharmacistName: name,
+          crf: crf,
+          certificateType: cert,
+          notes: notes,
+          dispensationDate: new Date().toLocaleDateString("pt-BR")
+        };
+        
+        saveDatabase();
+        
+        logEvent("DISPENSED", `Medicamento dispensado com sucesso da receita: [${code}].`);
+        logEvent("DISPENSATION_REGISTERED", `Registro de dispensação associado ao farmacêutico: ${name} (CRF: ${crf}).`);
+        logEvent("DISPENSATION_SIGNED", `Registro de dispensação assinado digitalmente via [${cert}].`);
+        
+        // Show success state
+        document.getElementById("pharm-dispense-form-section").style.display = "none";
+        document.getElementById("pharm-dispense-success-section").style.display = "block";
+        document.getElementById("pharm-dispensed-pharmacist").innerText = name;
+        
+        // Clear fields
+        document.getElementById("pharm-name-input").value = "";
+        document.getElementById("pharm-crf-input").value = "";
+        document.getElementById("pharm-notes-input").value = "";
+      }
+    }
+
+    function cancelDispensation() {
+      closePharmacyDetails();
+    }
+
+    function closePharmacyDetails() {
+      document.getElementById("pharmacy-details-card").style.display = "none";
+      document.getElementById("pharmacy-code-input").value = "";
+    }
+  </script>
+</body>
+</html>
